@@ -63,7 +63,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # Pin v4.1.1
 
-      - name: iota-rust-sdk rev matches the monorepo
+      - name: iota-rust-sdk version matches the monorepo
         run: ./scripts/sync-sdk-rev.sh --check
 
       ## Uncomment the following lines to enable swap space if needed.
@@ -87,4 +87,4 @@ jobs:
       - name: Cargo nexttest
         shell: bash
         run: |
-          cargo nextest run --build-jobs ${{ needs.config.outputs.build_jobs }} -j 1
+          cargo nextest run --locked --build-jobs ${{ needs.config.outputs.build_jobs }} -j 1

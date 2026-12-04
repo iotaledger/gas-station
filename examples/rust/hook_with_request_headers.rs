@@ -36,7 +36,7 @@
 use iota_gas_station::gas_station::gas_station_core::NANOS_PER_IOTA;
 use iota_gas_station::rpc::client::GasStationRpcClient;
 use iota_sdk_crypto::{ed25519::Ed25519PrivateKey, IotaSigner, ToFromBech32};
-use iota_sdk_grpc_client::Client;
+use iota_sdk_grpc_client::GrpcClient;
 use iota_sdk_transaction_builder::TransactionBuilder;
 use iota_sdk_types::StructTag;
 use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
@@ -68,11 +68,13 @@ async fn main() -> anyhow::Result<()> {
     // Connect to a testnet fullnode over gRPC to resolve an object owned by `user` and the
     // current reference gas price -- the gas station's HTTP API only covers gas
     // sponsorship/execution, not general chain reads.
-    let client = Client::new_testnet()?;
+    let client = GrpcClient::new_testnet()?;
 
     // Get an object owned by the user to transfer -- to itself, purely as a demo payload.
     let page = client
-        .list_owned_objects(user, Some(StructTag::new_gas_coin()), Some(1), None, None)
+        .owned_objects(user)
+        .object_type(StructTag::new_gas_coin())
+        .page_size(1)
         .await?
         .into_inner();
     let object_ref = page

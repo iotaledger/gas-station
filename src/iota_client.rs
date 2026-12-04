@@ -7,14 +7,13 @@
 use crate::rpc::rpc_types::ExecuteTransactionRequestType;
 use crate::types::GasCoin;
 use crate::{retry_forever, retry_with_max_attempts};
-use iota_sdk_grpc_client::api::Error as GrpcError;
-use iota_sdk_grpc_client::read_mask_fields::{SimulateExecutedTransactionField, TransactionField};
-use iota_sdk_grpc_client::{Client, HeadersInterceptor, ReadMask};
+use iota_sdk_grpc_client::read_mask_fields::{SimulateField, TransactionField};
+use iota_sdk_grpc_client::{GrpcClient, GrpcError, HeadersInterceptor};
 use iota_sdk_grpc_types::v1::object::Object;
 use iota_sdk_transaction_builder::TransactionBuilder;
 use iota_sdk_types::{
     Address, Coin, Identifier, Input, ObjectId, SignedTransaction, StructTag, TransactionEffects,
-    TypeTag, Version,
+    TypeTag,
 };
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -52,7 +51,7 @@ const GAS_COIN_RESOLVE_INTERVAL: Duration = Duration::from_millis(100);
 
 #[derive(Clone)]
 pub struct IotaClient {
-    client: Client,
+    client: GrpcClient,
 }
 
 /// The public networks' legacy JSON-RPC hosts and the gRPC endpoints that
@@ -109,12 +108,7 @@ impl IotaClient {
     /// JSON-RPC endpoints is transparently redirected to the matching gRPC
     /// endpoint (with a warning) -- see [`rewrite_legacy_fullnode_url`].
     ///
-    /// The underlying channel connects lazily (`Client::new` never touches
-    /// the network, see `iota_sdk_grpc_client::Client::new`), so failure
-    /// here means the URL/config itself was unusable (bad scheme, HTTPS
-    /// requested without the `tls-ring` feature, ...) -- not that the
-    /// fullnode was unreachable, which only ever surfaces later from an
-    /// actual RPC call.
+    /// Connects lazily, so an error means a bad URL or config, not an unreachable fullnode.
     pub async fn new(
         fullnode_url: &str,
         basic_auth: Option<(String, String)>,
@@ -139,7 +133,7 @@ impl IotaClient {
         if let Some((username, password)) = basic_auth {
             headers.basic_auth(username, Some(password));
         }
-        let client = Client::new(fullnode_url)
+        let client = GrpcClient::new(fullnode_url)
             .map_err(|err| anyhow::anyhow!("invalid fullnode gRPC url {fullnode_url:?}: {err}"))?
             .with_headers(headers)
             .with_max_decoding_message_size(MAX_DECODING_MESSAGE_SIZE_BYTES);
@@ -160,15 +154,15 @@ impl IotaClient {
         loop {
             let outcome = retry_forever!(async {
                 attempt(async {
-                    self.client
-                        .list_owned_objects(
-                            address,
-                            Some(StructTag::new_gas_coin()),
-                            Some(COIN_LIST_PAGE_SIZE),
-                            cursor.clone(),
-                            None,
-                        )
-                        .await
+                    let mut query = self
+                        .client
+                        .owned_objects(address)
+                        .object_type(StructTag::new_gas_coin())
+                        .page_size(COIN_LIST_PAGE_SIZE);
+                    if let Some(token) = cursor.clone() {
+                        query = query.page_token(token);
+                    }
+                    query.await
                 })
                 .await
             });
@@ -204,15 +198,15 @@ impl IotaClient {
             let outcome = retry_with_max_attempts!(
                 async {
                     attempt(async {
-                        self.client
-                            .list_owned_objects(
-                                address,
-                                Some(StructTag::new_gas_coin()),
-                                Some(COIN_LIST_PAGE_SIZE),
-                                cursor.clone(),
-                                None,
-                            )
-                            .await
+                        let mut query = self
+                            .client
+                            .owned_objects(address)
+                            .object_type(StructTag::new_gas_coin())
+                            .page_size(COIN_LIST_PAGE_SIZE);
+                        if let Some(token) = cursor.clone() {
+                            query = query.page_token(token);
+                        }
+                        query.await
                     })
                     .await
                 },
@@ -237,7 +231,7 @@ impl IotaClient {
 
     pub async fn get_reference_gas_price(&self) -> u64 {
         let outcome = retry_forever!(async {
-            attempt(async { self.client.get_reference_gas_price().await }).await
+            attempt(async { self.client.reference_gas_price().await }).await
         });
         into_anyhow(outcome)
             .unwrap_or_else(|err| panic!("failed to get reference gas price: {err}"))
@@ -311,9 +305,8 @@ impl IotaClient {
         chunk: &[ObjectId],
         result: &mut HashMap<ObjectId, Option<GasCoin>>,
     ) {
-        let refs: Vec<(ObjectId, Option<Version>)> = chunk.iter().map(|id| (*id, None)).collect();
         let outcome = retry_forever!(async {
-            attempt(async { self.client.get_objects(&refs, None).await }).await
+            attempt(async { self.client.objects(chunk.iter().copied()).await }).await
         });
         let objects = into_anyhow(outcome)
             .unwrap_or_else(|err| panic!("failed to fetch gas objects: {err}"))
@@ -376,11 +369,9 @@ impl IotaClient {
         let outcome = retry_forever!(async {
             attempt(async {
                 self.client
-                    .simulate_transaction(
-                        tx.clone(),
-                        true,
-                        Some(ReadMask::from(&[SimulateExecutedTransactionField::EFFECTS])),
-                    )
+                    .simulate_transaction(tx.clone())
+                    .skip_checks(true)
+                    .read_mask(SimulateField::EXECUTED_TRANSACTION_EFFECTS)
                     .await
             })
             .await
@@ -429,30 +420,34 @@ impl IotaClient {
                     Some(checkpoint_inclusion_timeout_ms)
                 }
             };
-        // Narrow read mask: this service only ever reads the digest (for
-        // logging) and the effects.
-        let mask = ReadMask::from(&[
-            TransactionField::TRANSACTION_DIGEST,
-            TransactionField::EFFECTS,
-        ]);
         // A transient attempt can reach the validators, so it does not
         // exclude execution.
         let transient_attempt = AtomicBool::new(false);
         let outcome = retry_with_max_attempts!(
             async {
                 attempt(async {
-                    self.client
-                        .execute_transaction(
-                            tx.clone(),
-                            Some(mask.clone()),
-                            checkpoint_inclusion_timeout_ms,
-                        )
-                        .await
+                    // Only the digest (for logging) and the effects are read.
+                    let mut query = self.client.execute_transaction(tx.clone()).read_mask([
+                        TransactionField::TRANSACTION_DIGEST,
+                        TransactionField::EFFECTS,
+                    ]);
+                    if let Some(timeout_ms) = checkpoint_inclusion_timeout_ms {
+                        query = query.checkpoint_inclusion_timeout_ms(timeout_ms);
+                    }
+                    query.await
                 })
                 .await
                 .inspect_err(|_| transient_attempt.store(true, Ordering::Relaxed))
             },
             max_attempts
+        );
+        // Only an error showing the transaction was never sent or was refused excludes execution.
+        let excludes_execution = matches!(
+            outcome,
+            Ok(Err(GrpcError::Signature(_)
+                | GrpcError::EmptyRequest
+                | GrpcError::Server(_)
+                | GrpcError::Grpc(_)))
         );
         let effects = match into_anyhow(outcome) {
             Ok(envelope) => {
@@ -468,7 +463,7 @@ impl IotaClient {
                     })
             }
             Err(err) => Err(ExecuteTransactionError {
-                outcome: if transient_attempt.load(Ordering::Relaxed) {
+                outcome: if transient_attempt.load(Ordering::Relaxed) || !excludes_execution {
                     ExecutionOutcome::MaybeExecuted
                 } else {
                     ExecutionOutcome::NotExecuted
@@ -488,7 +483,7 @@ impl IotaClient {
             // so the call-level `Result` alone doesn't mean "found".
             let found = match self
                 .client
-                .get_objects(&[(obj_ref.object_id, Some(obj_ref.version))], None)
+                .objects_with_versions([(obj_ref.object_id, Some(obj_ref.version))])
                 .await
             {
                 Ok(envelope) => envelope.into_inner().iter().all(|item| item.is_ok()),
@@ -587,7 +582,7 @@ fn into_anyhow<T>(outcome: Result<Result<T, GrpcError>, GrpcError>) -> anyhow::R
 mod tests {
     use super::*;
     use iota_sdk_types::{
-        ExecutionStatus, GasCostSummary, TransactionDigest, TransactionEffectsV1,
+        ExecutionStatus, GasCostSummary, TransactionDigest, TransactionEffectsV1, Version,
     };
 
     #[test]
