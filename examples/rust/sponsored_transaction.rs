@@ -8,17 +8,8 @@
 //!  - Sign the transaction with the user's own key
 //!  - Execute the transaction with the gas station
 //!
-//! Unlike `hook_with_request_headers`/`hook_with_config_headers` (which talk to this
-//! service's `/v1/reserve_gas`/`/v1/execute_tx` endpoints directly through
-//! [`GasStationRpcClient`]), this example instead uses
-//! `iota-sdk-transaction-builder`'s own **native** gas-station support --
-//! [`TransactionBuilder::gas_station_sponsor`] and
-//! [`TransactionBuilder::add_gas_station_header`] -- which speaks the exact same wire
-//! protocol (`/version`, `/v1/reserve_gas`, `/v1/execute_tx`) internally. This is both a
-//! shorter way to write the example *and* a from-the-client-side check that this
-//! service's wire contract is compatible with the upstream SDK's own gas-station client
-//! (verified against `iota-sdk-transaction-builder`'s `builder/gas_station.rs` at the
-//! pinned SDK revision this crate migrated to).
+//! Unlike the `hook_*` examples, this one uses the SDK's own gas-station client
+//! ([`GasStation`] with [`TransactionBuilder::execute_with_gas_sponsor`]).
 //!
 //! Before you run this example, make sure:
 //!  - `USER_PRIVATE_KEY` is set to a bech32-encoded (`iotaprivkey1...`) ed25519 private
@@ -34,8 +25,8 @@
 
 use iota_sdk_crypto::ed25519::Ed25519PrivateKey;
 use iota_sdk_crypto::ToFromBech32;
-use iota_sdk_grpc_client::Client;
-use iota_sdk_transaction_builder::TransactionBuilder;
+use iota_sdk_grpc_client::GrpcClient;
+use iota_sdk_transaction_builder::{GasStation, TransactionBuilder};
 use iota_sdk_types::StructTag;
 
 const USER_PRIVATE_KEY_ENV: &str = "USER_PRIVATE_KEY";
@@ -56,11 +47,8 @@ async fn main() -> anyhow::Result<()> {
 
     let gas_station_url = url::Url::parse("http://localhost:9527")?;
 
-    // Connect to a testnet fullnode over gRPC. The gas station's own HTTP API only
-    // covers gas sponsorship and execution -- resolving the sender's own objects, the
-    // reference gas price, and (via `execute`, below) confirming the executed effects
-    // still all go through a fullnode.
-    let client = Client::new_testnet()?;
+    // The gas station only sponsors and executes, so chain reads still go through a fullnode.
+    let client = GrpcClient::new_testnet()?;
 
     // Find a coin owned by the sender to use as this demo's payload: transfer one of the
     // sender's own IOTA coins back to themselves. (Mirrors the old wallet-context-based
@@ -68,7 +56,9 @@ async fn main() -> anyhow::Result<()> {
     // address" -- any object the sender owns would do here, a coin is just the simplest
     // one to look up.)
     let page = client
-        .list_owned_objects(sender, Some(StructTag::new_gas_coin()), Some(1), None, None)
+        .owned_objects(sender)
+        .object_type(StructTag::new_gas_coin())
+        .page_size(1)
         .await?
         .into_inner();
     let coin_id = page
@@ -78,23 +68,24 @@ async fn main() -> anyhow::Result<()> {
         .object_reference()?
         .object_id;
 
-    let mut builder = TransactionBuilder::new(sender).with_client(&client);
-    let gas_station_builder = builder
-        .transfer_objects(sender, [coin_id])
-        .gas_station_sponsor(gas_station_url);
+    let mut gas_station = GasStation::builder(gas_station_url);
     if let Ok(auth) = std::env::var(GAS_STATION_AUTH_ENV) {
         if !auth.is_empty() {
-            gas_station_builder.add_gas_station_header(
+            gas_station = gas_station.header(
                 http::header::AUTHORIZATION,
                 http::HeaderValue::from_str(&format!("Bearer {auth}"))?,
             );
         }
     }
+    let gas_station = gas_station.build();
 
-    // `execute` builds the transaction (auto-selecting gas price/budget via the
-    // fullnode), sends it to the gas station for sponsorship and execution, then polls
-    // the fullnode until finalized and returns its effects -- all in one call.
-    let effects = builder.execute(&keypair, None).await?;
+    let mut builder = TransactionBuilder::new(sender).with_client(&client);
+    builder.transfer_objects(sender, [coin_id]);
+
+    // Builds the transaction, has the gas station sponsor and execute it, and returns the effects.
+    let effects = builder
+        .execute_with_gas_sponsor(&gas_station, &keypair)
+        .await?;
     println!("Transaction effects: {effects:#?}");
 
     assert!(

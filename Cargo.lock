@@ -127,7 +127,7 @@ dependencies = [
 [[package]]
 name = "anemo"
 version = "0.0.0"
-source = "git+https://github.com/mystenlabs/anemo.git?rev=f8b708601d002a75955dafebae4f75628c6f42b4#f8b708601d002a75955dafebae4f75628c6f42b4"
+source = "git+https://github.com/mystenlabs/anemo.git?rev=68adc31d4ea1f4573f08c2c75317fcb205b823de#68adc31d4ea1f4573f08c2c75317fcb205b823de"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -136,7 +136,7 @@ dependencies = [
  "ed25519",
  "futures",
  "hex",
- "http 1.4.2",
+ "http 1.6.0",
  "matchit 0.5.0",
  "pin-project-lite",
  "pkcs8",
@@ -162,7 +162,7 @@ dependencies = [
 [[package]]
 name = "anemo-build"
 version = "0.0.0"
-source = "git+https://github.com/mystenlabs/anemo.git?rev=f8b708601d002a75955dafebae4f75628c6f42b4#f8b708601d002a75955dafebae4f75628c6f42b4"
+source = "git+https://github.com/mystenlabs/anemo.git?rev=68adc31d4ea1f4573f08c2c75317fcb205b823de#68adc31d4ea1f4573f08c2c75317fcb205b823de"
 dependencies = [
  "prettyplease",
  "proc-macro2",
@@ -173,7 +173,7 @@ dependencies = [
 [[package]]
 name = "anemo-tower"
 version = "0.0.0"
-source = "git+https://github.com/mystenlabs/anemo.git?rev=f8b708601d002a75955dafebae4f75628c6f42b4#f8b708601d002a75955dafebae4f75628c6f42b4"
+source = "git+https://github.com/mystenlabs/anemo.git?rev=68adc31d4ea1f4573f08c2c75317fcb205b823de#68adc31d4ea1f4573f08c2c75317fcb205b823de"
 dependencies = [
  "anemo",
  "bytes",
@@ -273,6 +273,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "archery"
+version = "1.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33ca55ee147b1926dbea904f50fe4902494e97bc742205abbbf10c709e43815f"
+
+[[package]]
 name = "ark-bn254"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -295,7 +301,7 @@ dependencies = [
  "ark-serialize",
  "ark-snark",
  "ark-std",
- "blake2",
+ "blake2 0.10.6",
  "derivative",
  "digest 0.10.7",
  "sha2 0.10.9",
@@ -624,7 +630,7 @@ dependencies = [
  "futures-core",
  "futures-io",
  "futures-lite",
- "gloo-timers 0.3.0",
+ "gloo-timers",
  "kv-log-macro",
  "log",
  "memchr",
@@ -747,7 +753,7 @@ dependencies = [
  "axum-core 0.4.5",
  "bytes",
  "futures-util",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "itoa",
@@ -776,7 +782,7 @@ dependencies = [
  "bytes",
  "form_urlencoded",
  "futures-util",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "hyper 1.11.0",
@@ -826,7 +832,7 @@ dependencies = [
  "async-trait",
  "bytes",
  "futures-util",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "mime",
@@ -845,7 +851,7 @@ checksum = "08c78f31d7b1291f7ee735c1c6780ccde7785daae9a9206026862dab7d8792d1"
 dependencies = [
  "bytes",
  "futures-core",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "mime",
@@ -876,7 +882,7 @@ dependencies = [
  "bytes",
  "either",
  "fs-err",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "hyper 1.11.0",
  "hyper-util",
@@ -943,6 +949,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
+name = "base64"
+version = "0.23.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+
+[[package]]
 name = "base64-url"
 version = "2.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -968,6 +980,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "bcs"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f031388db1c98dd600369df49a355e96925faf251f0aa341f238a87e9a88f1c"
+dependencies = [
+ "serde_core",
+]
+
+[[package]]
 name = "bech32"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -975,9 +996,9 @@ checksum = "d86b93f97252c47b41663388e6d155714a9d0c398b99f1005cbc5f978b29f445"
 
 [[package]]
 name = "bech32"
-version = "0.11.1"
+version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32637268377fc7b10a8c6d51de3e7fba1ce5dd371a96e342b34e6078db558e7f"
+checksum = "efbd3e1070bbdf4cd88a75264e18e8a26f7cb5c6949eadf0ceb85fb159cf08f8"
 
 [[package]]
 name = "bellpepper"
@@ -1025,8 +1046,8 @@ dependencies = [
 
 [[package]]
 name = "bin-version"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "const-str 0.5.7",
  "git-version",
@@ -1121,15 +1142,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da"
 
 [[package]]
-name = "bitmaps"
-version = "2.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "031043d04099746d8db04daf1fa424b2bc8bd69d92b25962dcde24da39ab64a2"
-dependencies = [
- "typenum",
-]
-
-[[package]]
 name = "bitvec"
 version = "0.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1160,6 +1172,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "46502ad458c9a52b69d4d4d32775c788b7a1b85e8bc9d482d92250fc0e3f8efe"
 dependencies = [
  "digest 0.10.7",
+]
+
+[[package]]
+name = "blake2"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5b5d4d889834ee8ecfc0f8426ad30faf7cdcb10f741a8e6d7224d95325479f6f"
+dependencies = [
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -1277,9 +1298,9 @@ dependencies = [
 
 [[package]]
 name = "bnum"
-version = "0.12.1"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f781dba93de3a5ef6dc5b17c9958b208f6f3f021623b360fb605ea51ce443f10"
+checksum = "119771309b95163ec7aaf79810da82f7cd0599c19722d48b9c03894dca833966"
 
 [[package]]
 name = "borrow-or-share"
@@ -1617,6 +1638,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "cmov"
+version = "0.5.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+
+[[package]]
 name = "codespan"
 version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1638,12 +1665,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "collectable"
-version = "0.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08abddbaad209601e53c7dd4308d8c04c06f17bb7df006434e586a22b83be45a"
-
-[[package]]
 name = "colorchoice"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1656,7 +1677,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "117725a109d387c937a1533ce01b450cbde6b88abceea8473c4d7a85853cda3c"
 dependencies = [
  "lazy_static",
- "windows-sys 0.59.0",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
@@ -1836,16 +1857,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "count-min-sketch"
-version = "0.1.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fef0a447ef2e9e6bd57e379f88702c58c4a4253ba82fb175bd7db012192311a"
-dependencies = [
- "rand 0.8.7",
- "siphasher",
-]
-
-[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2000,6 +2011,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ctutils"
+version = "0.4.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
+dependencies = [
+ "cmov",
+]
+
+[[package]]
 name = "curve25519-dalek"
 version = "4.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2054,12 +2074,12 @@ dependencies = [
 
 [[package]]
 name = "darling"
-version = "0.23.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
+checksum = "ed17f5901b6630b993ca003def43f2f8ef4014fc13b047b57aad617ff32bc2ec"
 dependencies = [
- "darling_core 0.23.0",
- "darling_macro 0.23.0",
+ "darling_core 0.24.1",
+ "darling_macro 0.24.1",
 ]
 
 [[package]]
@@ -2078,15 +2098,15 @@ dependencies = [
 
 [[package]]
 name = "darling_core"
-version = "0.23.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
+checksum = "6837e2cf7485aaae18f86181d2f0e9a7ed297a025e220aeabf63fdebd3a2ddff"
 dependencies = [
  "ident_case",
  "proc-macro2",
  "quote",
  "strsim 0.11.1",
- "syn 2.0.119",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -2102,13 +2122,13 @@ dependencies = [
 
 [[package]]
 name = "darling_macro"
-version = "0.23.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
+checksum = "2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785"
 dependencies = [
- "darling_core 0.23.0",
+ "darling_core 0.24.1",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -2147,7 +2167,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ccc2776f0c61eca1ca32528f85548abd1a4be8fb53d1b21c013e4f18da1e7090"
 dependencies = [
  "data-encoding",
- "syn 2.0.119",
+ "syn 1.0.109",
 ]
 
 [[package]]
@@ -2326,6 +2346,7 @@ dependencies = [
  "block-buffer 0.12.1",
  "const-oid 0.10.2",
  "crypto-common 0.2.2",
+ "ctutils",
 ]
 
 [[package]]
@@ -2508,7 +2529,7 @@ dependencies = [
 [[package]]
 name = "enum-compat-util"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "serde_yaml 0.8.26",
 ]
@@ -2557,7 +2578,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -2638,9 +2659,9 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto"
-version = "0.1.11"
+version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b7ba8f556d75586dd5d9148df99ca02d8afbab9ba230a4f028de54eb0d3bfced"
+checksum = "871c3ba6a13af4bbf1175d3e28ccdf7f1f8a040b8aceb2a9abe0a46791f98611"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -2652,10 +2673,10 @@ dependencies = [
  "ark-serialize",
  "auto_ops",
  "base64ct",
- "bcs",
+ "bcs 0.1.6",
  "bech32 0.9.1",
  "bincode",
- "blake2",
+ "blake2 0.10.6",
  "blst",
  "bs58 0.4.0",
  "bulletproofs",
@@ -2697,7 +2718,6 @@ dependencies = [
  "static_assertions",
  "thiserror 1.0.69",
  "tokio",
- "tracing",
  "typenum",
  "x509-parser",
  "zeroize",
@@ -2705,24 +2725,25 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto-derive"
-version = "0.1.4"
+version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea839b19e2241156eb78b1c33066df25266e893ba85a6b283ceb3bd8a1a6d21b"
+checksum = "76da189a5c2fc9493b2ea47acc68df2c47f732aa1953d8c94c3e1ac65381cb6c"
 dependencies = [
  "quote",
- "syn 1.0.109",
+ "syn 2.0.119",
 ]
 
 [[package]]
-name = "fastcrypto-tbls"
-version = "0.1.0"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=47f8f6b747900bbc1662c4d4eecd2f7e7a29e16a#47f8f6b747900bbc1662c4d4eecd2f7e7a29e16a"
+name = "fastcrypto-threshold"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9a33a294889d5efe579a2609a12a8a5d70afccc7ea3e46e9275cb0962d3b6310"
 dependencies = [
- "bcs",
+ "bcs 0.1.6",
  "digest 0.10.7",
  "fastcrypto",
  "hex",
- "itertools 0.10.5",
+ "itertools 0.12.1",
  "rand 0.8.7",
  "reed-solomon-erasure",
  "serde",
@@ -2735,10 +2756,11 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto-vdf"
-version = "0.1.0"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=47f8f6b747900bbc1662c4d4eecd2f7e7a29e16a#47f8f6b747900bbc1662c4d4eecd2f7e7a29e16a"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "926db460f57ece69612a1ed6bb8404682e943c01eb232379469fe083904e8497"
 dependencies = [
- "bcs",
+ "bcs 0.1.6",
  "fastcrypto",
  "lazy_static",
  "num-bigint 0.4.8",
@@ -2752,8 +2774,9 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto-zkp"
-version = "0.1.4"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=47f8f6b747900bbc1662c4d4eecd2f7e7a29e16a#47f8f6b747900bbc1662c4d4eecd2f7e7a29e16a"
+version = "0.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "238495b6bc04b0464380e792a16bea699f105fdc248eb91c23e2d5bc5d7adc30"
 dependencies = [
  "ark-bn254",
  "ark-ec",
@@ -2762,12 +2785,12 @@ dependencies = [
  "ark-relations",
  "ark-serialize",
  "ark-snark",
- "bcs",
+ "bcs 0.1.6",
  "byte-slice-cast",
  "derive_more 0.99.20",
  "fastcrypto",
  "ff",
- "im",
+ "imbl",
  "itertools 0.12.1",
  "lazy_static",
  "neptune",
@@ -2778,6 +2801,7 @@ dependencies = [
  "schemars 0.8.22",
  "serde",
  "serde_json",
+ "tracing",
  "typenum",
 ]
 
@@ -2857,24 +2881,6 @@ dependencies = [
  "rustc-hex",
  "static_assertions",
 ]
-
-[[package]]
-name = "fixed-hash"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "835c052cb0c08c1acf6ffd71c022172e18723949c8282f2b9f27efbc51e64534"
-dependencies = [
- "byteorder",
- "rand 0.8.7",
- "rustc-hex",
- "static_assertions",
-]
-
-[[package]]
-name = "fixedbitset"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "37ab347416e802de484e4d03c7316c48f1ecb56574dfd4a46a80f173ce1de04d"
 
 [[package]]
 name = "fixedbitset"
@@ -3006,9 +3012,9 @@ checksum = "e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c"
 
 [[package]]
 name = "futures"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a88cf1f829d945f548cf8fec32c61b1f202b6d93b45848602fc02af4b12ad218"
+checksum = "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -3021,9 +3027,9 @@ dependencies = [
 
 [[package]]
 name = "futures-channel"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "262590f4fe6afeb0bc83be1daa64e52657fe185690a958af7f3ad0e92085c5ae"
+checksum = "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
 dependencies = [
  "futures-core",
  "futures-sink",
@@ -3031,15 +3037,15 @@ dependencies = [
 
 [[package]]
 name = "futures-core"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2cd50c473c80f6d7c3670a752354b8e569b1a7cbfdc0419ec88e5edad85e0dc7"
+checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
 
 [[package]]
 name = "futures-executor"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6754879cc9f2c66f88c6e5c35344bb0bdb0708b0352b1201815667c7eabc7458"
+checksum = "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432"
 dependencies = [
  "futures-core",
  "futures-task",
@@ -3048,9 +3054,9 @@ dependencies = [
 
 [[package]]
 name = "futures-io"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4577ecaa3c4f96589d473f679a71b596316f6641bc350038b962a5daf0085d7a"
+checksum = "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed"
 
 [[package]]
 name = "futures-lite"
@@ -3067,42 +3073,38 @@ dependencies = [
 
 [[package]]
 name = "futures-macro"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2d6d3cde68c518367be28956066ddfef33813991b77a55005a69dae04bf3b10b"
+checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.3",
 ]
 
 [[package]]
 name = "futures-sink"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e34418ac499d6305c2fb5ad0ed2f6ac998c5f8ca209b4510f7f94242c647e307"
+checksum = "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
 
 [[package]]
 name = "futures-task"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b231ed28831efb4a61a08580c4bc233ec56bc009f4cd8f52da2c3cb97df0c109"
+checksum = "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
 
 [[package]]
 name = "futures-timer"
 version = "3.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "af43fadb8a98512d547e37b4e92e0ced13e205c061b87b4623eff01d918d6968"
-dependencies = [
- "gloo-timers 0.4.0",
- "send_wrapper",
-]
 
 [[package]]
 name = "futures-util"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a77a90a256fce34da66415271e30f94ee91c57b04b8a2c042d9cf3220179deaa"
+checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -3225,27 +3227,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
 
 [[package]]
-name = "gloo-net"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c06f627b1a58ca3d42b45d6104bf1e1a03799df472df00988b6ba21accc10580"
-dependencies = [
- "futures-channel",
- "futures-core",
- "futures-sink",
- "gloo-utils",
- "http 1.4.2",
- "js-sys",
- "pin-project",
- "serde",
- "serde_json",
- "thiserror 1.0.69",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
 name = "gloo-timers"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3255,31 +3236,6 @@ dependencies = [
  "futures-core",
  "js-sys",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "gloo-timers"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "482ce8a491a501da4cd806bd190275363d674f2845005c6ddbd5d3e1dd54495d"
-dependencies = [
- "futures-channel",
- "futures-core",
- "js-sys",
- "wasm-bindgen",
-]
-
-[[package]]
-name = "gloo-utils"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b5555354113b18c547c1d3a98fbf7fb32a9ff4f6fa112ce823a21641a0ba3aa"
-dependencies = [
- "js-sys",
- "serde",
- "serde_json",
- "wasm-bindgen",
- "web-sys",
 ]
 
 [[package]]
@@ -3345,7 +3301,7 @@ dependencies = [
  "fnv",
  "futures-core",
  "futures-sink",
- "http 1.4.2",
+ "http 1.6.0",
  "indexmap 2.14.0",
  "slab",
  "tokio",
@@ -3535,9 +3491,9 @@ dependencies = [
 
 [[package]]
 name = "http"
-version = "1.4.2"
+version = "1.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6970f50e31d6fc17d3fa27329444bfa74e196cf62e95052a3f6fee181dba6425"
+checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
 dependencies = [
  "bytes",
  "itoa",
@@ -3561,7 +3517,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c"
 dependencies = [
  "bytes",
- "http 1.4.2",
+ "http 1.6.0",
 ]
 
 [[package]]
@@ -3572,7 +3528,7 @@ checksum = "e9f41fd6a08e4d4ec69df65976da761afd5ad5e58a9d4acb46bd1c953a9e3ff2"
 dependencies = [
  "bytes",
  "futures-core",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "pin-project-lite",
 ]
@@ -3621,7 +3577,7 @@ dependencies = [
  "httpdate",
  "itoa",
  "pin-project-lite",
- "socket2 0.5.10",
+ "socket2 0.4.10",
  "tokio",
  "tower-service",
  "tracing",
@@ -3639,7 +3595,7 @@ dependencies = [
  "futures-channel",
  "futures-core",
  "h2 0.4.15",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "httparse",
  "httpdate",
@@ -3656,7 +3612,7 @@ version = "0.27.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "33ca68d021ef39cf6463ab54c1d0f5daf03377b70561305bb89a8f83aab66e0f"
 dependencies = [
- "http 1.4.2",
+ "http 1.6.0",
  "hyper 1.11.0",
  "hyper-util",
  "log",
@@ -3704,14 +3660,14 @@ dependencies = [
  "bytes",
  "futures-channel",
  "futures-util",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "hyper 1.11.0",
  "ipnet",
  "libc",
  "percent-encoding",
  "pin-project-lite",
- "socket2 0.6.5",
+ "socket2 0.5.10",
  "tokio",
  "tower-service",
  "tracing",
@@ -3851,18 +3807,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "im"
-version = "15.1.0"
+name = "imbl"
+version = "7.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0acd33ff0285af998aaf9b57342af478078f53492322fafc47450e09397e0e9"
+checksum = "46bad832b9b463ed9398b8506488cc2e3b897a9d44f13af115f382aac71f4fec"
 dependencies = [
- "bitmaps",
- "rand_core 0.6.4",
+ "archery",
+ "equivalent",
+ "imbl-sized-chunks",
+ "rand_core 0.9.5",
  "rand_xoshiro",
- "sized-chunks",
- "typenum",
  "version_check",
+ "wide",
 ]
+
+[[package]]
+name = "imbl-sized-chunks"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2a0813be332553f857953298749fa19549e8b61b80589757c29b4e2a804fa9c6"
 
 [[package]]
 name = "impl-codec"
@@ -3870,16 +3833,7 @@ version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "161ebdfec3c8e3b52bf61c4f3550a1eea4f9579d10dc1b936f3171ebdcd6c443"
 dependencies = [
- "parity-scale-codec 2.3.1",
-]
-
-[[package]]
-name = "impl-codec"
-version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2d40b9d5e17727407e55028eafc22b2dc68781786e6d7eb8a21103f5058e3a14"
-dependencies = [
- "parity-scale-codec 3.7.5",
+ "parity-scale-codec",
 ]
 
 [[package]]
@@ -3887,15 +3841,6 @@ name = "impl-serde"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4551f042f3438e64dbd6226b20527fc84a6e1fe65688b58746a2f53623f25f5c"
-dependencies = [
- "serde",
-]
-
-[[package]]
-name = "impl-serde"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4a143eada6a1ec4aefa5049037a26a6d597bfd64f8c026d07b77133e02b7dd0b"
 dependencies = [
  "serde",
 ]
@@ -4029,15 +3974,17 @@ checksum = "8bb03732005da905c88227371639bf1ad885cc712789c011c31c5fb3ab3ccf02"
 [[package]]
 name = "iota-adapter-latest"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.2.2",
+ "indexmap 2.14.0",
  "iota-common",
  "iota-macros",
  "iota-metrics",
  "iota-move-natives-latest",
  "iota-protocol-config",
+ "iota-sdk-move-types",
  "iota-sdk-types",
  "iota-types",
  "iota-verifier-latest",
@@ -4046,6 +3993,7 @@ dependencies = [
  "move-bytecode-verifier",
  "move-bytecode-verifier-meter",
  "move-core-types",
+ "move-regex-borrow-graph",
  "move-trace-format",
  "move-vm-config",
  "move-vm-profiler",
@@ -4053,13 +4001,15 @@ dependencies = [
  "move-vm-types",
  "parking_lot 0.12.5",
  "serde",
+ "serde_json",
  "tracing",
+ "web-time",
 ]
 
 [[package]]
 name = "iota-authority-aggregation"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "futures",
  "iota-metrics",
@@ -4070,16 +4020,16 @@ dependencies = [
 
 [[package]]
 name = "iota-common"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "futures",
- "getrandom 0.2.17",
+ "getrandom 0.4.3",
  "iota-macros",
  "iota-metrics",
  "once_cell",
  "parking_lot 0.12.5",
- "rand 0.8.7",
+ "rand 0.10.2",
  "tempfile",
  "tokio",
  "tracing",
@@ -4087,30 +4037,31 @@ dependencies = [
 
 [[package]]
 name = "iota-config"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anemo",
  "anyhow",
- "bcs",
+ "bcs 0.2.2",
  "clap",
  "csv",
  "dirs",
  "fastcrypto",
- "iota-genesis-common",
  "iota-keys",
  "iota-metrics",
+ "iota-multiaddr",
  "iota-names",
  "iota-protocol-config",
  "iota-sdk-crypto",
+ "iota-sdk-move-types",
  "iota-sdk-types",
  "iota-types",
  "move-vm-config",
  "object_store",
  "once_cell",
  "prometheus-filtered",
- "rand 0.8.7",
- "reqwest 0.12.28",
+ "rand 0.10.2",
+ "reqwest 0.13.5",
  "serde",
  "serde_yaml 0.8.26",
  "starfish-config",
@@ -4119,43 +4070,43 @@ dependencies = [
 
 [[package]]
 name = "iota-core"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anemo",
  "anyhow",
  "arc-swap",
  "async-trait",
- "axum 0.8.9",
- "bcs",
- "bincode",
+ "bcs 0.2.2",
  "bytes",
- "count-min-sketch",
  "dashmap",
  "diffy",
  "either",
  "enum_dispatch",
  "eyre",
  "fastcrypto",
- "fastcrypto-tbls",
+ "fastcrypto-threshold",
  "futures",
- "http 1.4.2",
  "iota-authority-aggregation",
  "iota-common",
  "iota-config",
  "iota-execution",
  "iota-framework",
+ "iota-genesis-common",
  "iota-json-rpc-types",
  "iota-macros",
  "iota-metrics",
+ "iota-multiaddr",
  "iota-network",
  "iota-network-stack",
  "iota-node-storage",
  "iota-protocol-config",
+ "iota-sdk-crypto",
  "iota-sdk-types",
  "iota-simulator",
  "iota-storage",
  "iota-tls",
+ "iota-traffic-controller",
  "iota-transaction-checks",
  "iota-types",
  "itertools 0.13.0",
@@ -4169,14 +4120,13 @@ dependencies = [
  "move-symbol-pool",
  "nonempty",
  "num_cpus",
- "object_store",
  "once_cell",
  "parking_lot 0.12.5",
  "pin-project-lite",
  "prometheus-filtered",
  "quinn-proto",
+ "rand 0.10.2",
  "rand 0.8.7",
- "reqwest 0.12.28",
  "roaring",
  "scopeguard",
  "serde",
@@ -4201,13 +4151,13 @@ dependencies = [
 
 [[package]]
 name = "iota-data-ingestion-core"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "async-trait",
  "backoff",
- "bcs",
+ "bcs 0.2.2",
  "byteorder",
  "bytes",
  "fastcrypto",
@@ -4237,8 +4187,8 @@ dependencies = [
 
 [[package]]
 name = "iota-enum-compat-util"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "serde_yaml 0.8.26",
 ]
@@ -4246,7 +4196,7 @@ dependencies = [
 [[package]]
 name = "iota-execution"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "iota-adapter-latest",
  "iota-move-natives-latest",
@@ -4269,10 +4219,11 @@ source = "git+https://github.com/iotaledger/flamegraph-svg?rev=ba681350dc9a72c9b
 
 [[package]]
 name = "iota-framework"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
- "bcs",
+ "bcs 0.2.2",
+ "iota-protocol-config",
  "iota-sdk-types",
  "iota-types",
  "move-binary-format",
@@ -4283,19 +4234,27 @@ dependencies = [
 
 [[package]]
 name = "iota-framework-snapshot"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.2.2",
  "bin-version",
  "iota-framework",
+ "iota-framework-snapshot-manifest",
  "iota-protocol-config",
  "iota-sdk-types",
- "iota-types",
+ "tempfile",
+]
+
+[[package]]
+name = "iota-framework-snapshot-manifest"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
+dependencies = [
+ "iota-sdk-types",
  "serde",
  "serde_json",
- "tempfile",
 ]
 
 [[package]]
@@ -4307,7 +4266,7 @@ dependencies = [
  "async-trait",
  "axum 0.6.20",
  "base64ct",
- "bcs",
+ "bcs 0.1.6",
  "chrono",
  "clap",
  "const-str 0.5.7",
@@ -4316,7 +4275,7 @@ dependencies = [
  "git-version",
  "hex",
  "hostname",
- "http 1.4.2",
+ "http 1.6.0",
  "humantime",
  "indoc",
  "iota-sdk-crypto",
@@ -4356,11 +4315,11 @@ dependencies = [
 
 [[package]]
 name = "iota-genesis-builder"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.2.2",
  "camino",
  "fastcrypto",
  "iota-config",
@@ -4368,6 +4327,7 @@ dependencies = [
  "iota-framework",
  "iota-framework-snapshot",
  "iota-genesis-common",
+ "iota-multiaddr",
  "iota-protocol-config",
  "iota-sdk-types",
  "iota-types",
@@ -4382,9 +4342,10 @@ dependencies = [
 
 [[package]]
 name = "iota-genesis-common"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
+ "iota-config",
  "iota-execution",
  "iota-protocol-config",
  "iota-sdk-types",
@@ -4394,23 +4355,32 @@ dependencies = [
 
 [[package]]
 name = "iota-grpc-server"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "async-stream",
- "bcs",
+ "bcs 0.2.2",
+ "bytes",
  "futures",
- "http 1.4.2",
+ "http 1.6.0",
+ "http-body 1.1.0",
  "iota-config",
- "iota-core",
+ "iota-http",
+ "iota-json",
  "iota-metrics",
+ "iota-network-stack",
  "iota-node-storage",
+ "iota-node-transaction-builder",
  "iota-protocol-config",
  "iota-sdk-grpc-types",
+ "iota-sdk-move-types",
+ "iota-sdk-transaction-builder",
  "iota-sdk-types",
+ "iota-traffic-controller",
  "iota-types",
  "itertools 0.13.0",
+ "move-binary-format",
  "move-core-types",
  "paste",
  "pin-project-lite",
@@ -4418,8 +4388,8 @@ dependencies = [
  "prost 0.14.4",
  "prost-types 0.14.4",
  "serde",
+ "strum 0.27.2",
  "tokio",
- "tokio-stream",
  "tokio-util 0.7.19",
  "tonic 0.14.6",
  "tower 0.4.13",
@@ -4428,18 +4398,22 @@ dependencies = [
 
 [[package]]
 name = "iota-http"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "bytes",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "hyper 1.11.0",
  "hyper-util",
+ "iota-metrics",
  "iota-tls",
+ "parking_lot 0.12.5",
  "pin-project-lite",
+ "prometheus-filtered",
  "socket2 0.5.10",
+ "strum 0.27.2",
  "tokio",
  "tokio-rustls",
  "tokio-util 0.7.19",
@@ -4449,12 +4423,13 @@ dependencies = [
 
 [[package]]
 name = "iota-json"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.2.2",
  "fastcrypto",
+ "iota-sdk-move-types",
  "iota-sdk-types",
  "iota-types",
  "move-binary-format",
@@ -4467,24 +4442,22 @@ dependencies = [
 
 [[package]]
 name = "iota-json-rpc"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "arc-swap",
  "async-trait",
  "axum 0.8.9",
  "backoff",
- "bcs",
+ "bcs 0.2.2",
  "cached",
  "chrono",
  "eyre",
  "fastcrypto",
  "futures",
- "http-body 1.1.0",
  "hyper 1.11.0",
  "indexmap 2.14.0",
- "iota-config",
  "iota-core",
  "iota-json",
  "iota-json-rpc-api",
@@ -4495,8 +4468,10 @@ dependencies = [
  "iota-open-rpc",
  "iota-package-resolver",
  "iota-protocol-config",
+ "iota-sdk-move-types",
  "iota-sdk-types",
  "iota-storage",
+ "iota-traffic-controller",
  "iota-transaction-builder",
  "iota-types",
  "itertools 0.13.0",
@@ -4521,8 +4496,8 @@ dependencies = [
 
 [[package]]
 name = "iota-json-rpc-api"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "fastcrypto",
@@ -4542,11 +4517,11 @@ dependencies = [
 
 [[package]]
 name = "iota-json-rpc-types"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.2.2",
  "colored",
  "enum_dispatch",
  "fastcrypto",
@@ -4554,7 +4529,6 @@ dependencies = [
  "iota-enum-compat-util",
  "iota-json",
  "iota-macros",
- "iota-metrics",
  "iota-names",
  "iota-package-resolver",
  "iota-protocol-config",
@@ -4579,8 +4553,8 @@ dependencies = [
 
 [[package]]
 name = "iota-keys"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "bip32",
@@ -4588,7 +4562,7 @@ dependencies = [
  "iota-sdk-crypto",
  "iota-sdk-types",
  "iota-types",
- "rand 0.8.7",
+ "rand 0.10.2",
  "regex",
  "serde",
  "serde_json",
@@ -4601,8 +4575,8 @@ dependencies = [
 
 [[package]]
 name = "iota-macros"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "futures",
  "iota-proc-macros",
@@ -4612,8 +4586,8 @@ dependencies = [
 
 [[package]]
 name = "iota-mainnet-unlocks"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4625,8 +4599,8 @@ dependencies = [
 
 [[package]]
 name = "iota-metrics"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anemo",
  "anemo-tower",
@@ -4635,7 +4609,8 @@ dependencies = [
  "bytes",
  "dashmap",
  "futures",
- "http 1.4.2",
+ "hdrhistogram",
+ "http 1.6.0",
  "once_cell",
  "parking_lot 0.12.5",
  "prometheus-closure-metric",
@@ -4654,15 +4629,15 @@ dependencies = [
 [[package]]
 name = "iota-metrics-push-client"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "fastcrypto",
  "iota-metrics",
  "iota-tls",
  "iota-types",
  "prometheus-filtered",
- "reqwest 0.12.28",
+ "reqwest 0.13.5",
+ "rustls",
  "snap",
  "tokio",
  "tracing",
@@ -4670,8 +4645,8 @@ dependencies = [
 
 [[package]]
 name = "iota-move-build"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "fastcrypto",
@@ -4694,15 +4669,16 @@ dependencies = [
 [[package]]
 name = "iota-move-natives-latest"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
- "bcs",
+ "bcs 0.2.2",
  "better_any",
  "fastcrypto",
  "fastcrypto-vdf",
  "fastcrypto-zkp",
  "indexmap 2.14.0",
  "iota-protocol-config",
+ "iota-sdk-move-types",
  "iota-sdk-types",
  "iota-types",
  "move-binary-format",
@@ -4710,6 +4686,7 @@ dependencies = [
  "move-stdlib-natives",
  "move-vm-runtime",
  "move-vm-types",
+ "rand 0.10.2",
  "rand 0.8.7",
  "serde",
  "smallvec",
@@ -4717,12 +4694,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "iota-multiaddr"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
+dependencies = [
+ "anemo",
+ "eyre",
+ "idna",
+ "multiaddr",
+ "serde",
+ "tracing",
+]
+
+[[package]]
 name = "iota-names"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.2.2",
+ "iota-sdk-move-types",
  "iota-sdk-types",
  "iota-types",
  "serde",
@@ -4731,32 +4722,35 @@ dependencies = [
 
 [[package]]
 name = "iota-network"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anemo",
  "anemo-build",
  "anemo-tower",
  "anyhow",
  "arc-swap",
- "bcs",
+ "bcs 0.2.2",
  "bytes",
  "dashmap",
  "fastcrypto",
- "fastcrypto-tbls",
+ "fastcrypto-threshold",
  "futures",
  "governor",
  "iota-config",
  "iota-data-ingestion-core",
  "iota-macros",
  "iota-metrics",
+ "iota-multiaddr",
  "iota-network-stack",
+ "iota-sdk-crypto",
  "iota-sdk-types",
  "iota-simulator",
  "iota-storage",
  "iota-types",
  "prometheus-filtered",
  "prost 0.14.4",
+ "rand 0.10.2",
  "rand 0.8.7",
  "serde",
  "tap",
@@ -4772,20 +4766,21 @@ dependencies = [
 
 [[package]]
 name = "iota-network-stack"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anemo",
- "bcs",
+ "bcs 0.2.2",
  "bytes",
  "eyre",
  "futures",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "hyper-rustls",
+ "hyper-timeout",
  "hyper-util",
- "idna",
  "iota-http",
+ "iota-multiaddr",
  "multiaddr",
  "once_cell",
  "pin-project-lite",
@@ -4802,8 +4797,8 @@ dependencies = [
 
 [[package]]
 name = "iota-node"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anemo",
  "anemo-tower",
@@ -4811,7 +4806,7 @@ dependencies = [
  "arc-swap",
  "axum 0.8.9",
  "base64 0.21.7",
- "bcs",
+ "bcs 0.2.2",
  "bin-version",
  "clap",
  "futures",
@@ -4826,10 +4821,13 @@ dependencies = [
  "iota-macros",
  "iota-metrics",
  "iota-metrics-push-client",
+ "iota-multiaddr",
  "iota-names",
  "iota-network",
  "iota-network-stack",
+ "iota-node-transaction-builder",
  "iota-protocol-config",
+ "iota-sdk-crypto",
  "iota-sdk-types",
  "iota-simulator",
  "iota-snapshot",
@@ -4838,7 +4836,7 @@ dependencies = [
  "iota-types",
  "move-vm-profiler",
  "prometheus-filtered",
- "reqwest 0.12.28",
+ "reqwest 0.13.5",
  "rustc_version_runtime",
  "serde",
  "tap",
@@ -4854,18 +4852,36 @@ dependencies = [
 
 [[package]]
 name = "iota-node-storage"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
+ "async-trait",
  "iota-sdk-types",
  "iota-types",
  "move-core-types",
 ]
 
 [[package]]
+name = "iota-node-transaction-builder"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
+dependencies = [
+ "bcs 0.2.2",
+ "iota-node-storage",
+ "iota-protocol-config",
+ "iota-sdk-transaction-builder",
+ "iota-sdk-types",
+ "iota-types",
+ "serde",
+ "thiserror 1.0.69",
+ "tracing",
+ "typed-store-error",
+]
+
+[[package]]
 name = "iota-open-rpc"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "schemars 0.8.22",
  "serde",
@@ -4875,8 +4891,8 @@ dependencies = [
 
 [[package]]
 name = "iota-open-rpc-macros"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "derive-syn-parse",
  "itertools 0.13.0",
@@ -4888,14 +4904,12 @@ dependencies = [
 
 [[package]]
 name = "iota-package-management"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "iota-framework-snapshot",
- "iota-json-rpc-types",
+ "iota-framework-snapshot-manifest",
  "iota-protocol-config",
- "iota-sdk",
  "iota-sdk-types",
  "move-package",
  "move-symbol-pool",
@@ -4904,11 +4918,11 @@ dependencies = [
 
 [[package]]
 name = "iota-package-resolver"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "async-trait",
- "bcs",
+ "bcs 0.2.2",
  "iota-sdk-types",
  "iota-types",
  "lru 0.12.5",
@@ -4920,8 +4934,8 @@ dependencies = [
 
 [[package]]
 name = "iota-proc-macros"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "msim-macros",
  "proc-macro2",
@@ -4931,11 +4945,12 @@ dependencies = [
 
 [[package]]
 name = "iota-protocol-config"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "clap",
  "iota-protocol-config-macros",
+ "move-core-types",
  "move-vm-config",
  "schemars 0.8.22",
  "serde",
@@ -4946,8 +4961,8 @@ dependencies = [
 
 [[package]]
 name = "iota-protocol-config-macros"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4956,13 +4971,13 @@ dependencies = [
 
 [[package]]
 name = "iota-sdk"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "async-trait",
  "base64 0.21.7",
- "bcs",
+ "bcs 0.2.2",
  "colored",
  "fastcrypto",
  "futures",
@@ -4974,12 +4989,13 @@ dependencies = [
  "iota-json-rpc-api",
  "iota-json-rpc-types",
  "iota-keys",
+ "iota-sdk-crypto",
  "iota-sdk-grpc-client",
  "iota-sdk-types",
  "iota-transaction-builder",
  "iota-types",
  "jsonrpsee",
- "reqwest 0.12.28",
+ "reqwest 0.13.5",
  "rustls",
  "serde",
  "serde_json",
@@ -4991,45 +5007,51 @@ dependencies = [
 
 [[package]]
 name = "iota-sdk-crypto"
-version = "0.0.1-alpha.1"
-source = "git+https://github.com/iotaledger/iota-rust-sdk.git?rev=2f021d0556e47564e9b04bcd0b3e8347c41a0a26#2f021d0556e47564e9b04bcd0b3e8347c41a0a26"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6838d80d7fefbf4453468fcc126071570af4cd787fd3fb5f0a52c43e7e0458d"
 dependencies = [
  "base64ct",
- "bech32 0.11.1",
+ "bech32 0.12.0",
  "fastcrypto",
+ "getrandom 0.4.3",
  "iota-sdk-types",
- "rand_core 0.6.4",
- "sha2 0.10.9",
- "signature 2.2.0",
+ "rand_core 0.10.1",
+ "sha2 0.11.3",
  "thiserror 2.0.19",
  "zeroize",
 ]
 
 [[package]]
 name = "iota-sdk-grpc-client"
-version = "0.0.1-alpha.1"
-source = "git+https://github.com/iotaledger/iota-rust-sdk.git?rev=2f021d0556e47564e9b04bcd0b3e8347c41a0a26#2f021d0556e47564e9b04bcd0b3e8347c41a0a26"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f970900db88189090cd172aa1aa2d533588142bc6eae23acc4debbc8768afa5b"
 dependencies = [
  "async-stream",
- "base64 0.22.1",
+ "base64 0.23.1",
  "futures",
- "http 1.4.2",
+ "http 1.6.0",
  "iota-sdk-grpc-types",
  "iota-sdk-transaction-builder",
  "iota-sdk-types",
  "prost 0.14.4",
+ "semver",
  "serde",
+ "serde_json",
  "thiserror 2.0.19",
  "tokio",
  "tonic 0.14.6",
+ "tower-service",
 ]
 
 [[package]]
 name = "iota-sdk-grpc-types"
-version = "0.0.1-alpha.1"
-source = "git+https://github.com/iotaledger/iota-rust-sdk.git?rev=2f021d0556e47564e9b04bcd0b3e8347c41a0a26#2f021d0556e47564e9b04bcd0b3e8347c41a0a26"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6b89f478162be158e44624e3d1ddd9a361cfc8f063b3baa6e05f7ee303441c79"
 dependencies = [
- "bcs",
+ "bcs 0.2.2",
  "iota-sdk-types",
  "prost 0.14.4",
  "prost-types 0.14.4",
@@ -5041,17 +5063,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "iota-sdk-move-types"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "304aa3c8b689609243296b45e3b4cfacdd551b0c8cd51ba623842c621e346de9"
+dependencies = [
+ "bcs 0.2.2",
+ "iota-sdk-types",
+ "paste",
+ "serde",
+ "thiserror 2.0.19",
+ "variadics_please",
+]
+
+[[package]]
 name = "iota-sdk-transaction-builder"
-version = "0.0.1-alpha.1"
-source = "git+https://github.com/iotaledger/iota-rust-sdk.git?rev=2f021d0556e47564e9b04bcd0b3e8347c41a0a26#2f021d0556e47564e9b04bcd0b3e8347c41a0a26"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "787643076ac2ea32537d5f8bffcb7504a8a82464d37d93495ab469d58d9750aa"
 dependencies = [
  "base64ct",
- "bcs",
+ "bcs 0.2.2",
  "derive_more 2.1.1",
  "iota-sdk-crypto",
+ "iota-sdk-move-types",
  "iota-sdk-types",
- "primitive-types 0.14.0",
- "reqwest 0.12.28",
+ "reqwest 0.13.5",
  "serde",
  "serde_json",
  "thiserror 2.0.19",
@@ -5061,39 +5098,40 @@ dependencies = [
 
 [[package]]
 name = "iota-sdk-types"
-version = "0.0.1-alpha.1"
-source = "git+https://github.com/iotaledger/iota-rust-sdk.git?rev=2f021d0556e47564e9b04bcd0b3e8347c41a0a26#2f021d0556e47564e9b04bcd0b3e8347c41a0a26"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0861826266781b920ed9dfa427a4f8f5b4e1abbc8470ce41e1d653e8e52114df"
 dependencies = [
  "base64ct",
- "bcs",
- "blake2",
+ "bcs 0.2.2",
+ "blake2 0.11.0",
  "bnum",
  "bs58 0.5.1",
  "bytestring",
  "derive_more 2.1.1",
- "filetime",
  "getrandom 0.2.17",
+ "getrandom 0.4.3",
  "hex",
  "paste",
- "rand_core 0.6.4",
+ "rand_core 0.10.1",
  "roaring",
  "serde",
  "serde_json",
  "serde_repr",
  "serde_with",
- "strum 0.27.2",
+ "strum 0.28.0",
  "thiserror 2.0.19",
- "winnow 0.7.15",
+ "winnow 1.0.4",
 ]
 
 [[package]]
 name = "iota-simulator"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anemo",
  "anemo-tower",
- "bcs",
+ "bcs 0.2.2",
  "fastcrypto",
  "iota-framework",
  "iota-move-build",
@@ -5101,7 +5139,7 @@ dependencies = [
  "lru 0.12.5",
  "move-package",
  "msim",
- "rand 0.8.7",
+ "rand 0.10.2",
  "serde",
  "telemetry-subscribers",
  "tempfile",
@@ -5111,11 +5149,12 @@ dependencies = [
 
 [[package]]
 name = "iota-snapshot"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "backoff",
+ "bcs 0.2.2",
  "byteorder",
  "bytes",
  "fastcrypto",
@@ -5131,6 +5170,7 @@ dependencies = [
  "num_enum",
  "object_store",
  "prometheus-filtered",
+ "reqwest 0.13.5",
  "serde",
  "tokio",
  "tokio-stream",
@@ -5139,15 +5179,15 @@ dependencies = [
 
 [[package]]
 name = "iota-storage"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "async-trait",
  "axum 0.8.9",
  "backoff",
  "base64-url",
- "bcs",
+ "bcs 0.2.2",
  "byteorder",
  "bytes",
  "chrono",
@@ -5156,10 +5196,11 @@ dependencies = [
  "fastcrypto",
  "futures",
  "hyper 1.11.0",
- "indicatif",
  "integer-encoding",
+ "iota-common",
  "iota-config",
  "iota-metrics",
+ "iota-node-storage",
  "iota-protocol-config",
  "iota-sdk-types",
  "iota-simulator",
@@ -5172,7 +5213,7 @@ dependencies = [
  "parking_lot 0.12.5",
  "percent-encoding",
  "prometheus-filtered",
- "reqwest 0.12.28",
+ "reqwest 0.13.5",
  "rustls",
  "serde",
  "serde_json",
@@ -5189,8 +5230,8 @@ dependencies = [
 
 [[package]]
 name = "iota-swarm"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "futures",
@@ -5206,7 +5247,7 @@ dependencies = [
  "iota-tls",
  "iota-types",
  "prometheus-filtered",
- "rand 0.8.7",
+ "rand 0.10.2",
  "tap",
  "telemetry-subscribers",
  "tempfile",
@@ -5217,16 +5258,17 @@ dependencies = [
 
 [[package]]
 name = "iota-swarm-config"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anemo",
  "anyhow",
- "bcs",
+ "bcs 0.2.2",
  "fastcrypto",
  "iota-common",
  "iota-config",
  "iota-genesis-builder",
+ "iota-multiaddr",
  "iota-names",
  "iota-protocol-config",
  "iota-sdk-crypto",
@@ -5234,8 +5276,9 @@ dependencies = [
  "iota-simulator",
  "iota-types",
  "prometheus-filtered",
- "rand 0.8.7",
+ "rand 0.10.2",
  "serde",
+ "serde_ignored",
  "serde_with",
  "serde_yaml 0.8.26",
  "tracing",
@@ -5243,8 +5286,8 @@ dependencies = [
 
 [[package]]
 name = "iota-test-transaction-builder"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "iota-genesis-builder",
  "iota-move-build",
@@ -5254,23 +5297,24 @@ dependencies = [
  "iota-sdk-transaction-builder",
  "iota-sdk-types",
  "iota-types",
- "rand 0.8.7",
+ "rand 0.10.2",
 ]
 
 [[package]]
 name = "iota-tls"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "arc-swap",
  "axum 0.8.9",
  "axum-server",
  "ed25519",
- "fastcrypto",
+ "iota-sdk-crypto",
+ "iota-sdk-types",
  "pkcs8",
  "rcgen",
- "reqwest 0.12.28",
+ "reqwest 0.13.5",
  "rustls",
  "rustls-webpki",
  "tokio",
@@ -5280,17 +5324,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "iota-traffic-controller"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
+dependencies = [
+ "arc-swap",
+ "dashmap",
+ "futures",
+ "governor",
+ "http 1.6.0",
+ "iota-common",
+ "iota-metrics",
+ "iota-protocol-config",
+ "iota-simulator",
+ "iota-types",
+ "lru 0.12.5",
+ "parking_lot 0.12.5",
+ "prometheus-filtered",
+ "rand 0.10.2",
+ "tokio",
+ "tokio-util 0.7.19",
+ "tracing",
+]
+
+[[package]]
 name = "iota-transaction-builder"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "async-trait",
- "bcs",
+ "bcs 0.2.2",
  "futures",
  "iota-json",
  "iota-json-rpc-types",
- "iota-protocol-config",
  "iota-sdk-types",
  "iota-types",
  "move-binary-format",
@@ -5298,8 +5365,8 @@ dependencies = [
 
 [[package]]
 name = "iota-transaction-checks"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "iota-config",
  "iota-execution",
@@ -5312,15 +5379,15 @@ dependencies = [
 
 [[package]]
 name = "iota-types"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anemo",
  "anyhow",
  "async-stream",
  "async-trait",
  "base64 0.21.7",
- "bcs",
+ "bcs 0.2.2",
  "better_any",
  "bincode",
  "byteorder",
@@ -5329,20 +5396,24 @@ dependencies = [
  "enum_dispatch",
  "eyre",
  "fastcrypto",
- "fastcrypto-tbls",
+ "fastcrypto-threshold",
  "futures",
  "hex",
  "indexmap 2.14.0",
+ "iota-common",
  "iota-macros",
- "iota-network-stack",
+ "iota-metrics",
+ "iota-multiaddr",
  "iota-protocol-config",
  "iota-sdk-crypto",
+ "iota-sdk-move-types",
  "iota-sdk-types",
  "itertools 0.13.0",
  "lru 0.12.5",
  "move-binary-format",
  "move-bytecode-utils",
  "move-core-types",
+ "move-trace-format",
  "move-vm-profiler",
  "move-vm-test-utils",
  "nonempty",
@@ -5351,13 +5422,13 @@ dependencies = [
  "passkey-types",
  "prometheus-filtered",
  "prost-types 0.14.4",
+ "rand 0.10.2",
  "rand 0.8.7",
  "roaring",
  "serde",
  "serde-name",
  "serde_json",
  "serde_with",
- "starfish-config",
  "static_assertions",
  "strum 0.27.2",
  "tap",
@@ -5370,15 +5441,15 @@ dependencies = [
 [[package]]
 name = "iota-verifier-latest"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
- "bcs",
+ "bcs 0.2.2",
  "iota-sdk-types",
  "iota-types",
- "move-abstract-interpreter",
  "move-abstract-stack",
  "move-binary-format",
  "move-bytecode-utils",
+ "move-bytecode-verifier",
  "move-bytecode-verifier-meter",
  "move-core-types",
  "move-vm-config",
@@ -5448,6 +5519,110 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
+name = "jiff"
+version = "0.2.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "175dc66334db3b9ab9985bf8b61cfed50dc16d20964bb47f9e479adcae984a7f"
+dependencies = [
+ "jiff-core 0.1.8",
+ "jiff-static 0.2.46",
+ "jiff-tzdb-platform 0.1.3",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link",
+]
+
+[[package]]
+name = "jiff"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+dependencies = [
+ "jiff-core 1.1.0",
+ "jiff-static 1.1.0",
+ "jiff-tzdb-platform 1.0.0",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link",
+]
+
+[[package]]
+name = "jiff-core"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e599b80292e597019b8b3e392de3f4bea2959ddfb8c7dff60e035e9e311a2c1b"
+dependencies = [
+ "log",
+]
+
+[[package]]
+name = "jiff-core"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+dependencies = [
+ "log",
+]
+
+[[package]]
+name = "jiff-static"
+version = "0.2.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c7b1af7547d47354bc438d797e3854601bde8f8d185780c5ba4ab27afa54f1ba"
+dependencies = [
+ "jiff-core 0.1.8",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+dependencies = [
+ "jiff-core 1.1.0",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
+]
+
+[[package]]
+name = "jiff-tzdb"
+version = "0.1.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0980fca2cc272465bd60e82397607ba9f33add9e48defd77923301bbd03808f2"
+
+[[package]]
+name = "jiff-tzdb"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12e71a1b68a875a44a33bb7a1dd84392cb77145a3367a552a3cfe6a4f5cf3afc"
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "875a5a69ac2bab1a891711cf5eccbec1ce0341ea805560dcd90b7a2e925132e8"
+dependencies = [
+ "jiff-tzdb 0.1.10",
+]
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc65b284afcfa8f6cf189c7274c805505314a7ab975c60e1f548bff56525420e"
+dependencies = [
+ "jiff-tzdb 1.0.0",
+]
+
+[[package]]
 name = "jni"
 version = "0.21.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5461,6 +5636,36 @@ dependencies = [
  "thiserror 1.0.69",
  "walkdir",
  "windows-sys 0.45.0",
+]
+
+[[package]]
+name = "jni"
+version = "0.22.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498"
+dependencies = [
+ "cfg-if",
+ "combine",
+ "jni-macros",
+ "jni-sys 0.4.1",
+ "log",
+ "simd_cesu8",
+ "thiserror 2.0.19",
+ "walkdir",
+ "windows-link",
+]
+
+[[package]]
+name = "jni-macros"
+version = "0.22.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a00109accc170f0bdb141fed3e393c565b6f5e072365c3bd58f5b062591560a3"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "rustc_version",
+ "simd_cesu8",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -5527,41 +5732,13 @@ version = "0.24.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72c4b1f204b655b36b24dc4939af20366c649431d4711863bbbae5c495f3eeb4"
 dependencies = [
- "jsonrpsee-client-transport",
  "jsonrpsee-core",
  "jsonrpsee-http-client",
  "jsonrpsee-proc-macros",
  "jsonrpsee-server",
  "jsonrpsee-types",
- "jsonrpsee-wasm-client",
- "jsonrpsee-ws-client",
  "tokio",
  "tracing",
-]
-
-[[package]]
-name = "jsonrpsee-client-transport"
-version = "0.24.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b3e1420b1792cff778e2a1ebaa44115f156ee62a94dd106eaa51163f037d2023"
-dependencies = [
- "base64 0.22.1",
- "futures-channel",
- "futures-util",
- "gloo-net",
- "http 1.4.2",
- "jsonrpsee-core",
- "pin-project",
- "rustls",
- "rustls-pki-types",
- "rustls-platform-verifier",
- "soketto",
- "thiserror 1.0.69",
- "tokio",
- "tokio-rustls",
- "tokio-util 0.7.19",
- "tracing",
- "url",
 ]
 
 [[package]]
@@ -5572,23 +5749,19 @@ checksum = "f49bfa9334963e1c85866b39dff3ffcc81f1c286eb23334267c5cb97677543a4"
 dependencies = [
  "async-trait",
  "bytes",
- "futures-timer",
  "futures-util",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "jsonrpsee-types",
  "parking_lot 0.12.5",
- "pin-project",
  "rand 0.8.7",
  "rustc-hash 2.1.3",
  "serde",
  "serde_json",
  "thiserror 1.0.69",
  "tokio",
- "tokio-stream",
  "tracing",
- "wasm-bindgen-futures",
 ]
 
 [[package]]
@@ -5606,7 +5779,7 @@ dependencies = [
  "jsonrpsee-core",
  "jsonrpsee-types",
  "rustls",
- "rustls-platform-verifier",
+ "rustls-platform-verifier 0.5.3",
  "serde",
  "serde_json",
  "thiserror 1.0.69",
@@ -5636,7 +5809,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c625c78b8d545478370b6e7a2a191b0d921f831a9eef38dc1e7efb57e7a5472f"
 dependencies = [
  "futures-util",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "hyper 1.11.0",
@@ -5662,34 +5835,10 @@ version = "0.24.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "41d86fc943f81dab0ecdd6c0240b6e0f55ad57a2ea9ad8ad7efe8456fb9cc7a4"
 dependencies = [
- "http 1.4.2",
+ "http 1.6.0",
  "serde",
  "serde_json",
  "thiserror 1.0.69",
-]
-
-[[package]]
-name = "jsonrpsee-wasm-client"
-version = "0.24.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "735df2088674c87f7fecdf51c80878a7aa19a8116b32d703b000f5b1a7acf95a"
-dependencies = [
- "jsonrpsee-client-transport",
- "jsonrpsee-core",
- "jsonrpsee-types",
-]
-
-[[package]]
-name = "jsonrpsee-ws-client"
-version = "0.24.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9df5bd5c38c0906a6e8b3a38c8c22cc8525fda25fd1a03a3fe010686aea66b70"
-dependencies = [
- "http 1.4.2",
- "jsonrpsee-client-transport",
- "jsonrpsee-core",
- "jsonrpsee-types",
- "url",
 ]
 
 [[package]]
@@ -5801,6 +5950,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "lcov"
+version = "0.8.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4dab4f1d99e0dd8008da0d3452bb71ce08e1645465c2accc124bcb599c6b3143"
+dependencies = [
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "leb128"
 version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5856,9 +6014,9 @@ dependencies = [
 
 [[package]]
 name = "librocksdb-sys"
-version = "0.17.3+10.4.2"
+version = "0.19.0+11.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cef2a00ee60fe526157c9023edab23943fae1ce2ab6f4abb2a807c1746835de9"
+checksum = "4f45e86edad8e88efe97dbf384b4e48e1ff0f111eabf154c7b09d7a1e5fb573c"
 dependencies = [
  "bindgen",
  "bzip2-sys",
@@ -5866,6 +6024,7 @@ dependencies = [
  "libc",
  "libz-sys",
  "lz4-sys",
+ "rustflags",
  "zstd-sys",
 ]
 
@@ -6141,26 +6300,22 @@ dependencies = [
 [[package]]
 name = "move-abstract-interpreter"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
-dependencies = [
- "move-binary-format",
- "move-bytecode-verifier-meter",
-]
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 
 [[package]]
 name = "move-abstract-stack"
 version = "0.0.1"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 
 [[package]]
 name = "move-binary-format"
 version = "0.0.3"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "indexmap 2.14.0",
+ "move-abstract-interpreter",
  "move-core-types",
- "ref-cast",
  "serde",
  "variant_count",
 ]
@@ -6168,15 +6323,15 @@ dependencies = [
 [[package]]
 name = "move-borrow-graph"
 version = "0.0.1"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 
 [[package]]
 name = "move-bytecode-source-map"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.1.6",
  "move-binary-format",
  "move-command-line-common",
  "move-core-types",
@@ -6189,20 +6344,20 @@ dependencies = [
 [[package]]
 name = "move-bytecode-utils"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "indexmap 2.14.0",
  "move-binary-format",
  "move-core-types",
- "petgraph 0.5.1",
+ "petgraph",
  "serde-reflection",
 ]
 
 [[package]]
 name = "move-bytecode-verifier"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "move-abstract-interpreter",
  "move-abstract-stack",
@@ -6212,13 +6367,13 @@ dependencies = [
  "move-core-types",
  "move-regex-borrow-graph",
  "move-vm-config",
- "petgraph 0.5.1",
+ "petgraph",
 ]
 
 [[package]]
 name = "move-bytecode-verifier-meter"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "move-binary-format",
  "move-core-types",
@@ -6228,10 +6383,10 @@ dependencies = [
 [[package]]
 name = "move-command-line-common"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.1.6",
  "dirs-next",
  "hex",
  "insta",
@@ -6248,15 +6403,16 @@ dependencies = [
 [[package]]
 name = "move-compiler"
 version = "0.0.1"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.1.6",
  "clap",
  "codespan-reporting",
  "dunce",
  "hex",
  "lsp-types",
+ "move-abstract-interpreter",
  "move-binary-format",
  "move-borrow-graph",
  "move-bytecode-source-map",
@@ -6268,7 +6424,7 @@ dependencies = [
  "move-proc-macros",
  "move-symbol-pool",
  "once_cell",
- "petgraph 0.5.1",
+ "petgraph",
  "rayon",
  "regex",
  "serde",
@@ -6281,10 +6437,10 @@ dependencies = [
 [[package]]
 name = "move-core-types"
 version = "0.0.4"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.1.6",
  "enum-compat-util",
  "ethnum",
  "hex",
@@ -6292,41 +6448,45 @@ dependencies = [
  "move-proc-macros",
  "num",
  "once_cell",
- "primitive-types 0.10.1",
+ "primitive-types",
  "rand 0.8.7",
  "ref-cast",
  "serde",
- "serde_bytes",
  "serde_with",
  "thiserror 1.0.69",
- "uint 0.9.5",
+ "uint",
 ]
 
 [[package]]
 name = "move-coverage"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
+ "bcs 0.1.6",
  "clap",
  "codespan",
  "colored",
  "indexmap 2.14.0",
+ "lcov",
  "move-abstract-interpreter",
  "move-binary-format",
  "move-bytecode-source-map",
+ "move-bytecode-verifier",
  "move-command-line-common",
+ "move-compiler",
  "move-core-types",
  "move-ir-types",
- "petgraph 0.5.1",
+ "move-trace-format",
+ "petgraph",
+ "rayon",
  "serde",
 ]
 
 [[package]]
 name = "move-disassembler"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "clap",
@@ -6346,7 +6506,7 @@ dependencies = [
 [[package]]
 name = "move-docgen"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "clap",
@@ -6366,7 +6526,7 @@ dependencies = [
 [[package]]
 name = "move-ir-to-bytecode"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "codespan-reporting",
@@ -6378,13 +6538,13 @@ dependencies = [
  "move-ir-to-bytecode-syntax",
  "move-ir-types",
  "move-symbol-pool",
- "ouroboros 0.17.2",
+ "ouroboros",
 ]
 
 [[package]]
 name = "move-ir-to-bytecode-syntax"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "hex",
@@ -6397,7 +6557,7 @@ dependencies = [
 [[package]]
 name = "move-ir-types"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "hex",
  "move-command-line-common",
@@ -6410,10 +6570,9 @@ dependencies = [
 [[package]]
 name = "move-model-2"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
- "bcs",
  "indexmap 2.14.0",
  "move-binary-format",
  "move-bytecode-source-map",
@@ -6421,12 +6580,13 @@ dependencies = [
  "move-core-types",
  "move-ir-types",
  "move-symbol-pool",
+ "serde",
 ]
 
 [[package]]
 name = "move-package"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "clap",
@@ -6445,7 +6605,7 @@ dependencies = [
  "move-symbol-pool",
  "named-lock",
  "once_cell",
- "petgraph 0.5.1",
+ "petgraph",
  "regex",
  "serde",
  "serde_yaml 0.8.26",
@@ -6462,7 +6622,7 @@ dependencies = [
 [[package]]
 name = "move-proc-macros"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "quote",
  "syn 2.0.119",
@@ -6471,17 +6631,17 @@ dependencies = [
 [[package]]
 name = "move-regex-borrow-graph"
 version = "0.0.1"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "move-binary-format",
  "move-core-types",
- "petgraph 0.5.1",
+ "petgraph",
 ]
 
 [[package]]
 name = "move-stdlib-natives"
 version = "0.1.1"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "hex",
  "move-binary-format",
@@ -6496,7 +6656,7 @@ dependencies = [
 [[package]]
 name = "move-symbol-pool"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "once_cell",
  "phf 0.11.3",
@@ -6506,18 +6666,19 @@ dependencies = [
 [[package]]
 name = "move-trace-format"
 version = "0.0.1"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "move-binary-format",
  "move-core-types",
  "serde",
  "serde_json",
+ "zstd",
 ]
 
 [[package]]
 name = "move-vm-config"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "move-binary-format",
  "once_cell",
@@ -6526,7 +6687,7 @@ dependencies = [
 [[package]]
 name = "move-vm-profiler"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "move-vm-config",
  "serde",
@@ -6535,7 +6696,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "better_any",
  "fail",
@@ -6546,7 +6707,6 @@ dependencies = [
  "move-vm-config",
  "move-vm-profiler",
  "move-vm-types",
- "once_cell",
  "parking_lot 0.11.2",
  "smallvec",
  "tracing",
@@ -6555,7 +6715,7 @@ dependencies = [
 [[package]]
 name = "move-vm-test-utils"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "move-binary-format",
@@ -6569,9 +6729,9 @@ dependencies = [
 [[package]]
 name = "move-vm-types"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
- "bcs",
+ "bcs 0.1.6",
  "move-binary-format",
  "move-core-types",
  "move-vm-profiler",
@@ -6582,7 +6742,7 @@ dependencies = [
 [[package]]
 name = "msim"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota-sim.git?branch=tokio-1.52.2#2d1ddbb6e2d07f2d3541c4ee5710c725819ec917"
+source = "git+https://github.com/iotaledger/iota-sim.git?rev=c1614cba95bde47819471ae90ed9207182548a40#c1614cba95bde47819471ae90ed9207182548a40"
 dependencies = [
  "ahash 0.8.12",
  "async-task",
@@ -6610,7 +6770,7 @@ dependencies = [
 [[package]]
 name = "msim-macros"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota-sim.git?branch=tokio-1.52.2#2d1ddbb6e2d07f2d3541c4ee5710c725819ec917"
+source = "git+https://github.com/iotaledger/iota-sim.git?rev=c1614cba95bde47819471ae90ed9207182548a40#c1614cba95bde47819471ae90ed9207182548a40"
 dependencies = [
  "darling 0.14.4",
  "proc-macro2",
@@ -6664,6 +6824,12 @@ name = "multimap"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d87ecb2933e8aeadb3e3a02b828fed80a7528047e68b4f424523a0981a3a084"
+
+[[package]]
+name = "mutants"
+version = "0.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc0287524726960e07b119cebd01678f852f147742ae0d925e6a520dca956126"
 
 [[package]]
 name = "naive-timer"
@@ -6837,7 +7003,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -7093,7 +7259,7 @@ dependencies = [
  "futures-channel",
  "futures-core",
  "futures-util",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body-util",
  "httparse",
  "humantime",
@@ -7211,7 +7377,7 @@ checksum = "91cf61a1868dacc576bf2b2a1c3e9ab150af7272909e80085c3173384fe11f76"
 dependencies = [
  "async-trait",
  "futures-core",
- "http 1.4.2",
+ "http 1.6.0",
  "opentelemetry",
  "opentelemetry-proto",
  "opentelemetry_sdk",
@@ -7270,18 +7436,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2ba07320d39dfea882faa70554b4bd342a5f273ed59ba7c1c6b4c840492c954"
 dependencies = [
  "aliasable",
- "ouroboros_macro 0.17.2",
- "static_assertions",
-]
-
-[[package]]
-name = "ouroboros"
-version = "0.18.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e0f050db9c44b97a94723127e6be766ac5c340c48f2c4bb3ffa11713744be59"
-dependencies = [
- "aliasable",
- "ouroboros_macro 0.18.5",
+ "ouroboros_macro",
  "static_assertions",
 ]
 
@@ -7294,19 +7449,6 @@ dependencies = [
  "heck 0.4.1",
  "proc-macro-error",
  "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "ouroboros_macro"
-version = "0.18.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c7028bdd3d43083f6d8d4d5187680d0d3560d54df4cc9d752005268b41e64d0"
-dependencies = [
- "heck 0.4.1",
- "proc-macro2",
- "proc-macro2-diagnostics",
  "quote",
  "syn 2.0.119",
 ]
@@ -7399,23 +7541,7 @@ dependencies = [
  "bitvec 0.20.4",
  "byte-slice-cast",
  "impl-trait-for-tuples",
- "parity-scale-codec-derive 2.3.1",
- "serde",
-]
-
-[[package]]
-name = "parity-scale-codec"
-version = "3.7.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "799781ae679d79a948e13d4824a40970bfa500058d245760dd857301059810fa"
-dependencies = [
- "arrayvec",
- "bitvec 1.1.1",
- "byte-slice-cast",
- "const_format",
- "impl-trait-for-tuples",
- "parity-scale-codec-derive 3.7.5",
- "rustversion",
+ "parity-scale-codec-derive",
  "serde",
 ]
 
@@ -7429,18 +7555,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 1.0.109",
-]
-
-[[package]]
-name = "parity-scale-codec-derive"
-version = "3.7.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34b4653168b563151153c9e4c08ebed57fb8262bebfa79711552fa983c623e7a"
-dependencies = [
- "proc-macro-crate 3.5.0",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
 ]
 
 [[package]]
@@ -7588,23 +7702,14 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "petgraph"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "467d164a6de56270bd7c4d070df81d07beace25012d5103ced4e9ff08d6afdb7"
-dependencies = [
- "fixedbitset 0.2.0",
- "indexmap 1.9.3",
-]
-
-[[package]]
-name = "petgraph"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8701b58ea97060d5e5b155d383a69952a60943f0e6dfe30b04c287beb0b27455"
 dependencies = [
- "fixedbitset 0.5.7",
+ "fixedbitset",
  "hashbrown 0.15.5",
  "indexmap 2.14.0",
+ "serde",
 ]
 
 [[package]]
@@ -7785,6 +7890,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d20d5497ef88037a52ff98267d066e7f11fcc5e99bbfbd58a42336193aacec3"
 
 [[package]]
+name = "portable-atomic-util"
+version = "0.2.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "10ab3eb7f3becc3a1cbc4f2c6f20267996cfc1a6467a873763411b136a122715"
+dependencies = [
+ "portable-atomic",
+]
+
+[[package]]
 name = "potential_utf"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7863,22 +7977,10 @@ version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "05e4722c697a58a99d5d06a08c30821d7c082a4632198de1eaa5a6c22ef42373"
 dependencies = [
- "fixed-hash 0.7.0",
- "impl-codec 0.5.1",
- "impl-serde 0.3.2",
- "uint 0.9.5",
-]
-
-[[package]]
-name = "primitive-types"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "721a1da530b5a2633218dc9f75713394c983c352be88d2d7c9ee85e2c4c21794"
-dependencies = [
- "fixed-hash 0.8.0",
- "impl-codec 0.7.1",
- "impl-serde 0.5.0",
- "uint 0.10.0",
+ "fixed-hash",
+ "impl-codec",
+ "impl-serde",
+ "uint",
 ]
 
 [[package]]
@@ -7934,19 +8036,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "proc-macro2-diagnostics"
-version = "0.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af066a9c399a26e020ada66a034357a868728e72cd426f3adcd35f80d88d88c8"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
- "version_check",
- "yansi",
-]
-
-[[package]]
 name = "prometheus"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7963,8 +8052,8 @@ dependencies = [
 
 [[package]]
 name = "prometheus-closure-metric"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "prometheus-filtered",
@@ -7972,8 +8061,8 @@ dependencies = [
 
 [[package]]
 name = "prometheus-filtered"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "prometheus",
  "serde",
@@ -8006,11 +8095,11 @@ version = "0.14.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "03da047801ff44bb6a4d407d4860c05fd70bb81714e6b2f3812603d5b145b042"
 dependencies = [
- "heck 0.5.0",
- "itertools 0.14.0",
+ "heck 0.4.1",
+ "itertools 0.11.0",
  "log",
  "multimap",
- "petgraph 0.8.3",
+ "petgraph",
  "prettyplease",
  "prost 0.14.4",
  "prost-types 0.14.4",
@@ -8028,7 +8117,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a56d757972c98b346a9b766e3f02746cde6dd1cd1d1d563472929fdd74bec4d"
 dependencies = [
  "anyhow",
- "itertools 0.14.0",
+ "itertools 0.11.0",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -8041,7 +8130,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b570b25f7617e43d59005d0990ccb79e950a423952cea19671b7a876da390adf"
 dependencies = [
  "anyhow",
- "itertools 0.14.0",
+ "itertools 0.11.0",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -8154,7 +8243,7 @@ dependencies = [
  "quinn-udp",
  "rustc-hash 2.1.3",
  "rustls",
- "socket2 0.6.5",
+ "socket2 0.5.10",
  "thiserror 2.0.19",
  "tokio",
  "tracing",
@@ -8163,9 +8252,9 @@ dependencies = [
 
 [[package]]
 name = "quinn-proto"
-version = "0.11.16"
+version = "0.11.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2f4bfc015262b9df63c8845072ce59068853ff5872180c2ce2f13038b970e560"
+checksum = "0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe"
 dependencies = [
  "bytes",
  "fastbloom",
@@ -8193,9 +8282,9 @@ dependencies = [
  "cfg_aliases",
  "libc",
  "once_cell",
- "socket2 0.6.5",
+ "socket2 0.5.10",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -8378,11 +8467,11 @@ dependencies = [
 
 [[package]]
 name = "rand_xoshiro"
-version = "0.6.0"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f97cdb2a36ed4183de61b2f824cc45c9f1037f28afe0a322e9fff4c108b5aaa"
+checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
 dependencies = [
- "rand_core 0.6.4",
+ "rand_core 0.9.5",
 ]
 
 [[package]]
@@ -8452,8 +8541,8 @@ dependencies = [
 
 [[package]]
 name = "real_tokio"
-version = "1.52.2"
-source = "git+https://github.com/iotaledger/tokio-madsim-fork.git?rev=2892d62df4a95d629aede23af941303566828b9f#2892d62df4a95d629aede23af941303566828b9f"
+version = "1.53.3"
+source = "git+https://github.com/iotaledger/tokio-madsim-fork.git?rev=367fa1f5e8a5ef64f05abd050cd4fc7c370ed0b2#367fa1f5e8a5ef64f05abd050cd4fc7c370ed0b2"
 dependencies = [
  "bytes",
  "libc",
@@ -8537,7 +8626,6 @@ checksum = "7263373d500d4d4f505d43a2a662d475a894aa94503a1ee28e9188b5f3960d4f"
 dependencies = [
  "libm",
  "lru 0.7.8",
- "parking_lot 0.11.2",
  "smallvec",
  "spin",
 ]
@@ -8549,7 +8637,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cffef0520d30fbd4151fb20e262947ae47fb0ab276a744a19b6398438105a072"
 dependencies = [
  "cpufeatures 0.2.17",
- "fixedbitset 0.5.7",
+ "fixedbitset",
  "once_cell",
  "readme-rustdocifier",
 ]
@@ -8698,7 +8786,7 @@ dependencies = [
  "futures-core",
  "futures-util",
  "h2 0.4.15",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "hyper 1.11.0",
@@ -8725,9 +8813,49 @@ dependencies = [
  "url",
  "wasm-bindgen",
  "wasm-bindgen-futures",
- "wasm-streams",
+ "wasm-streams 0.4.2",
  "web-sys",
  "webpki-roots",
+]
+
+[[package]]
+name = "reqwest"
+version = "0.13.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029"
+dependencies = [
+ "base64 0.23.1",
+ "bytes",
+ "futures-core",
+ "futures-util",
+ "h2 0.4.15",
+ "http 1.6.0",
+ "http-body 1.1.0",
+ "http-body-util",
+ "hyper 1.11.0",
+ "hyper-rustls",
+ "hyper-util",
+ "js-sys",
+ "log",
+ "percent-encoding",
+ "pin-project-lite",
+ "rustls",
+ "rustls-pki-types",
+ "rustls-platform-verifier 0.7.1",
+ "serde",
+ "serde_json",
+ "sync_wrapper 1.0.2",
+ "tokio",
+ "tokio-rustls",
+ "tokio-util 0.7.19",
+ "tower 0.5.3",
+ "tower-http 0.6.11",
+ "tower-service",
+ "url",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "wasm-streams 0.5.0",
+ "web-sys",
 ]
 
 [[package]]
@@ -8765,9 +8893,9 @@ dependencies = [
 
 [[package]]
 name = "roaring"
-version = "0.11.4"
+version = "0.11.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1dedc5658c6ecb3bdb5ef5f3295bb9253f42dcf3fd1402c03f6b1f7659c3c4a9"
+checksum = "18bd8a37d17a58532776dcdf6041ce64929adca78e8489d5cacbafe99229d3e1"
 dependencies = [
  "bytemuck",
  "byteorder",
@@ -8775,9 +8903,9 @@ dependencies = [
 
 [[package]]
 name = "rocksdb"
-version = "0.24.0"
+version = "0.25.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddb7af00d2b17dbd07d82c0063e25411959748ff03e8d4f96134c2ff41fce34f"
+checksum = "d8d90add70d1d420ee487bce4a1449880a8d147451c6051b2ee5f8354553dcbf"
 dependencies = [
  "libc",
  "librocksdb-sys",
@@ -8857,6 +8985,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustflags"
+version = "0.1.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a39e0e9135d7a7208ee80aa4e3e4b88f0f5ad7be92153ed70686c38a03db2e63"
+
+[[package]]
 name = "rusticata-macros"
 version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8875,14 +9009,14 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
 name = "rustls"
-version = "0.23.42"
+version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c54fcab019b409d04215d3a17cb438fd7fbf192ee61461f20f4fe18704bc138"
+checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
 dependencies = [
  "log",
  "once_cell",
@@ -8932,16 +9066,37 @@ checksum = "19787cda76408ec5404443dc8b31795c87cd8fec49762dc75fa727740d34acc1"
 dependencies = [
  "core-foundation 0.10.1",
  "core-foundation-sys",
- "jni",
+ "jni 0.21.1",
  "log",
  "once_cell",
  "rustls",
  "rustls-native-certs",
- "rustls-platform-verifier-android",
+ "rustls-platform-verifier-android 0.1.1",
  "rustls-webpki",
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs 0.26.11",
+ "windows-sys 0.59.0",
+]
+
+[[package]]
+name = "rustls-platform-verifier"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1167586491e2b18b8bfbb293e8180ec17c201c4f076d7cb3070ca964e7598f98"
+dependencies = [
+ "core-foundation 0.10.1",
+ "core-foundation-sys",
+ "jni 0.22.4",
+ "log",
+ "once_cell",
+ "rustls",
+ "rustls-native-certs",
+ "rustls-platform-verifier-android 0.2.0",
+ "rustls-webpki",
+ "security-framework",
+ "security-framework-sys",
+ "webpki-root-certs 1.0.9",
  "windows-sys 0.59.0",
 ]
 
@@ -8952,10 +9107,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f87165f0995f63a9fbeea62b64d10b4d9d8e78ec6d7d51fb2125fda7bb36788f"
 
 [[package]]
-name = "rustls-webpki"
-version = "0.103.13"
+name = "rustls-platform-verifier-android"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "61c429a8649f110dddef65e2a5ad240f747e85f7758a6bccc7e5777bd33f756e"
+checksum = "eec689c0bc40ff2458a5977b6619cb718087084a18e02a131c599b62d05e1a5f"
+
+[[package]]
+name = "rustls-webpki"
+version = "0.103.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
 dependencies = [
  "ring",
  "rustls-pki-types",
@@ -9146,12 +9307,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 
 [[package]]
-name = "send_wrapper"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cd0b0ec5f1c1ca621c432a25813d8d60c88abe6d3e08a3eb9cf37d97a0fe3d73"
-
-[[package]]
 name = "serde"
 version = "1.0.229"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9196,16 +9351,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_bytes"
-version = "0.11.19"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5d440709e79d88e51ac01c4b72fc6cb7314017bb7da9eeff678aa94c10e3ea8"
-dependencies = [
- "serde",
- "serde_core",
-]
-
-[[package]]
 name = "serde_core"
 version = "1.0.229"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9234,6 +9379,16 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "serde_ignored"
+version = "0.1.14"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "115dffd5f3853e06e746965a20dcbae6ee747ae30b543d91b0e089668bb07798"
+dependencies = [
+ "serde",
+ "serde_core",
 ]
 
 [[package]]
@@ -9306,16 +9461,18 @@ dependencies = [
 
 [[package]]
 name = "serde_with"
-version = "3.21.0"
+version = "3.25.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "76a5c54c7310e7b8b9577c286d7e399ddd876c3e12b3ed917a8aabc4b96e9e8c"
+checksum = "56cb1ca7c93ae63d6439b5250f6b6b040f7e121f32e5dd2f5d523dd4149b3204"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "bs58 0.5.1",
  "chrono",
  "hex",
  "indexmap 1.9.3",
  "indexmap 2.14.0",
+ "jiff 0.2.46",
+ "jiff 1.1.0",
  "schemars 0.9.0",
  "schemars 1.2.2",
  "serde_core",
@@ -9326,14 +9483,14 @@ dependencies = [
 
 [[package]]
 name = "serde_with_macros"
-version = "3.21.0"
+version = "3.25.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "84d57bc0c8b9a17920c178daa6bb924850d54a9c97ab45194bb8c17ad66bb660"
+checksum = "cff15a7c864bbec77d9586ca6822bc7c369bdf19e9243134a62b0b51ce26b31f"
 dependencies = [
- "darling 0.23.0",
+ "darling 0.24.1",
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -9400,6 +9557,17 @@ dependencies = [
  "cfg-if",
  "cpufeatures 0.2.17",
  "digest 0.10.7",
+]
+
+[[package]]
+name = "sha2"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.0",
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -9510,6 +9678,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 
 [[package]]
+name = "simd_cesu8"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "11031e251abf8611c80f460e19dbdeb54a66db918e49c65a7065b46ac7aec520"
+dependencies = [
+ "rustc_version",
+ "simdutf8",
+]
+
+[[package]]
+name = "simdutf8"
+version = "0.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
+
+[[package]]
 name = "similar"
 version = "2.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9526,16 +9710,6 @@ name = "siphasher"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ee5873ec9cce0195efcb7a4e9507a04cd49aec9c83d0389df45b1ef7ba2e649"
-
-[[package]]
-name = "sized-chunks"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16d69225bde7a69b235da73377861095455d298f2b970996eec25ddbb42b3d1e"
-dependencies = [
- "bitmaps",
- "typenum",
-]
 
 [[package]]
 name = "slab"
@@ -9603,7 +9777,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "futures",
- "http 1.4.2",
+ "http 1.6.0",
  "httparse",
  "log",
  "rand 0.8.7",
@@ -9657,11 +9831,12 @@ dependencies = [
 [[package]]
 name = "starfish-config"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "blake3",
  "fastcrypto",
  "iota-network-stack",
+ "iota-sdk-crypto",
  "iota-sdk-types",
  "rand 0.8.7",
  "rs_merkle",
@@ -9672,12 +9847,12 @@ dependencies = [
 [[package]]
 name = "starfish-core"
 version = "0.1.0"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "ahash 0.8.12",
  "async-trait",
  "base64 0.21.7",
- "bcs",
+ "bcs 0.2.2",
  "bytes",
  "cfg-if",
  "dashmap",
@@ -9685,8 +9860,9 @@ dependencies = [
  "eyre",
  "fastcrypto",
  "futures",
- "hdrhistogram",
- "http 1.4.2",
+ "http 1.6.0",
+ "http-body 1.1.0",
+ "hyper-util",
  "iota-common",
  "iota-http",
  "iota-macros",
@@ -9699,9 +9875,10 @@ dependencies = [
  "lru 0.12.5",
  "nom 7.1.3",
  "parking_lot 0.12.5",
+ "pin-project-lite",
  "prometheus-filtered",
  "prost 0.14.4",
- "rand 0.8.7",
+ "rand 0.10.2",
  "reed-solomon-simd",
  "rs_merkle",
  "serde",
@@ -9772,6 +9949,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "strum"
+version = "0.28.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9628de9b8791db39ceda2b119bbe13134770b56c138ec1d3af810d045c04f9bd"
+dependencies = [
+ "strum_macros 0.28.0",
+]
+
+[[package]]
 name = "strum_macros"
 version = "0.25.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9789,6 +9975,18 @@ name = "strum_macros"
 version = "0.27.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7695ce3845ea4b33927c055a39dc438a45b059f7c1b3d91d38d10355fb8cbca7"
+dependencies = [
+ "heck 0.5.0",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "strum_macros"
+version = "0.28.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ab85eea0270ee17587ed4156089e10b9e6880ee688791d45a905f5b1ca36f664"
 dependencies = [
  "heck 0.5.0",
  "proc-macro2",
@@ -9947,8 +10145,8 @@ checksum = "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"
 
 [[package]]
 name = "telemetry-subscribers"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "atomic_float",
  "bytes",
@@ -9966,7 +10164,7 @@ dependencies = [
  "parking_lot 0.12.5",
  "prometheus-filtered",
  "prost 0.13.5",
- "rand 0.8.7",
+ "rand 0.10.2",
  "rustc_version_runtime",
  "serde",
  "thiserror 1.0.69",
@@ -9985,10 +10183,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -10007,7 +10205,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "230a1b821ccbd75b185820a1f1ff7b14d21da1e442e22c0863ea5f08771a8874"
 dependencies = [
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -10018,8 +10216,8 @@ checksum = "8f50febec83f5ee1df3015341d8bd429f2d1cc62bcba7ea2076759d315084683"
 
 [[package]]
 name = "test-cluster"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "anyhow",
  "fastcrypto-zkp",
@@ -10034,6 +10232,7 @@ dependencies = [
  "iota-node",
  "iota-protocol-config",
  "iota-sdk",
+ "iota-sdk-crypto",
  "iota-sdk-grpc-client",
  "iota-sdk-transaction-builder",
  "iota-sdk-types",
@@ -10045,9 +10244,10 @@ dependencies = [
  "jsonrpsee",
  "move-binary-format",
  "prometheus-filtered",
- "rand 0.8.7",
+ "rand 0.10.2",
  "tokio",
  "tracing",
+ "typed-store",
 ]
 
 [[package]]
@@ -10184,9 +10384,9 @@ checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
 
 [[package]]
 name = "tokio"
-version = "1.53.1"
+version = "1.54.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "202caea871b69668250d242070849eb495be178ed697a3e98aebce5bc81a0bed"
+checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
 dependencies = [
  "bytes",
  "libc",
@@ -10269,7 +10469,7 @@ dependencies = [
 [[package]]
 name = "tokio-util"
 version = "0.7.18"
-source = "git+https://github.com/iotaledger/tokio-madsim-fork.git?rev=2892d62df4a95d629aede23af941303566828b9f#2892d62df4a95d629aede23af941303566828b9f"
+source = "git+https://github.com/iotaledger/tokio-madsim-fork.git?rev=367fa1f5e8a5ef64f05abd050cd4fc7c370ed0b2#367fa1f5e8a5ef64f05abd050cd4fc7c370ed0b2"
 dependencies = [
  "bytes",
  "futures-core",
@@ -10277,6 +10477,7 @@ dependencies = [
  "futures-sink",
  "futures-util",
  "hashbrown 0.15.5",
+ "libc",
  "pin-project-lite",
  "real_tokio",
  "slab",
@@ -10401,7 +10602,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "h2 0.4.15",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "hyper 1.11.0",
@@ -10430,7 +10631,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "h2 0.4.15",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "hyper 1.11.0",
@@ -10512,7 +10713,7 @@ dependencies = [
  "async-stream",
  "bytes",
  "h2 0.4.15",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "hyper 1.11.0",
@@ -10578,7 +10779,7 @@ checksum = "1e9cd434a998747dd2c4276bc96ee2e0c7a2eadf3cae88e52be55a05fa9053f5"
 dependencies = [
  "bitflags 2.13.1",
  "bytes",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "http-body-util",
  "pin-project-lite",
@@ -10597,7 +10798,7 @@ dependencies = [
  "bitflags 2.13.1",
  "bytes",
  "futures-util",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body 1.1.0",
  "pin-project-lite",
  "tower 0.5.3",
@@ -10756,7 +10957,7 @@ checksum = "6c01152af293afb9c7c2a57e4b559c5620b421f6d133261c60dd2d0cdb38e6b8"
 dependencies = [
  "bytes",
  "data-encoding",
- "http 1.4.2",
+ "http 1.6.0",
  "httparse",
  "log",
  "rand 0.9.5",
@@ -10771,19 +10972,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "97fee6b57c6a41524a810daee9286c02d7752c4253064d0b05472833a438f675"
 dependencies = [
  "cfg-if",
- "rand 0.8.7",
+ "rand 0.7.3",
  "static_assertions",
 ]
 
 [[package]]
 name = "typed-store"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "backoff",
- "bcs",
+ "bcs 0.2.2",
  "bincode",
- "collectable",
  "eyre",
  "fastcrypto",
  "fdlimit",
@@ -10794,10 +10994,9 @@ dependencies = [
  "msim",
  "num_cpus",
  "once_cell",
- "ouroboros 0.18.5",
  "prometheus-filtered",
- "rand 0.8.7",
  "rocksdb",
+ "rustix",
  "serde",
  "sysinfo",
  "tap",
@@ -10809,8 +11008,8 @@ dependencies = [
 
 [[package]]
 name = "typed-store-derive"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -10819,8 +11018,8 @@ dependencies = [
 
 [[package]]
 name = "typed-store-error"
-version = "1.29.0-alpha"
-source = "git+https://github.com/iotaledger/iota?rev=066018d705bd3a1e29d5e9634a80adf693439587#066018d705bd3a1e29d5e9634a80adf693439587"
+version = "1.37.0"
+source = "git+https://github.com/iotaledger/iota?rev=df4d229a1f482196884a9ab99d28e4ab026e51e1#df4d229a1f482196884a9ab99d28e4ab026e51e1"
 dependencies = [
  "serde",
  "thiserror 1.0.69",
@@ -10865,18 +11064,6 @@ name = "uint"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "76f64bba2c53b04fcab63c01a7d7427eadc821e3bc48c34dc9ba29c501164b52"
-dependencies = [
- "byteorder",
- "crunchy",
- "hex",
- "static_assertions",
-]
-
-[[package]]
-name = "uint"
-version = "0.10.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "909988d098b2f738727b161a106cfc7cab00c539c2687a8836f8e565976fb53e"
 dependencies = [
  "byteorder",
  "crunchy",
@@ -10964,6 +11151,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eb066959b24b5196ae73cb057f45598450d2c5f71460e98c49b738086eff9c06"
 
 [[package]]
+name = "unsynn"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "501a7adf1a4bd9951501e5c66621e972ef8874d787628b7f90e64f936ef7ec0a"
+dependencies = [
+ "mutants",
+ "proc-macro2",
+ "rustc-hash 2.1.3",
+]
+
+[[package]]
 name = "untrusted"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11031,13 +11229,12 @@ checksum = "ef73bfbaf3216cb59c205d7176bee1194e0d84348979da31f4a71fefe3c2054e"
 
 [[package]]
 name = "variadics_please"
-version = "1.1.0"
+version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41b6d82be61465f97d42bd1d15bf20f3b0a3a0905018f38f9d6f6962055b0b5c"
+checksum = "b53d0f7f2d0182759a549f1f313ce16b07d8f9ba93098157b5fa10ee3e61117f"
 dependencies = [
- "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "unsynn",
 ]
 
 [[package]]
@@ -11200,6 +11397,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "wasm-streams"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d1ec4f6517c9e11ae630e200b2b65d193279042e28edd4a2cda233e46670bbb"
+dependencies = [
+ "futures-util",
+ "js-sys",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
 name = "wax"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11309,7 +11519,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
@@ -11698,7 +11908,7 @@ dependencies = [
  "base64 0.22.1",
  "deadpool",
  "futures",
- "http 1.4.2",
+ "http 1.6.0",
  "http-body-util",
  "hyper 1.11.0",
  "hyper-util",
@@ -11764,12 +11974,6 @@ checksum = "56c1936c4cc7a1c9ab21a1ebb602eb942ba868cbd44a99cb7cdc5892335e1c85"
 dependencies = [
  "linked-hash-map",
 ]
-
-[[package]]
-name = "yansi"
-version = "1.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cfe53a6657fd280eaa890a3bc59152892ffa3e30101319d168b781ed6529b049"
 
 [[package]]
 name = "yasna"
