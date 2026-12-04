@@ -34,6 +34,9 @@ const GAS_STATION_AUTH_ENV: &str = "GAS_STATION_AUTH";
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    #[allow(deprecated)]
+    let _ = rustls::crypto::ring::default_provider().install_default();
+
     let private_key = std::env::var(USER_PRIVATE_KEY_ENV).unwrap_or_else(|_| {
         panic!(
             "{USER_PRIVATE_KEY_ENV} must be set to a bech32-encoded (`iotaprivkey1...`) ed25519 private key"

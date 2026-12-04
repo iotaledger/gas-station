@@ -81,6 +81,7 @@ iota-sdk-transaction-builder = { version = "1.0.0", features = ["gas-station"] }
 iota-swarm-config = { git = "https://github.com/iotaledger/iota", rev = "df4d229a1f482196884a9ab99d28e4ab026e51e1", package = "iota-swarm-config" }
 test-cluster = { git = "https://github.com/iotaledger/iota", rev = "df4d229a1f482196884a9ab99d28e4ab026e51e1", package = "test-cluster" }
 http = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
 
 [profile.release]
 panic = "abort"
