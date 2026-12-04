@@ -94,7 +94,7 @@ impl Command {
             &gas_station_config,
             sponsor_address,
             &namespace_prefix,
-            storage_metrics,
+            storage_metrics.clone(),
         )
         .await;
         let iota_client = IotaClient::new(&fullnode_url, fullnode_basic_auth)
@@ -150,7 +150,12 @@ impl Command {
             .await
             .expect("failed to save cold params to storage");
         let core_metrics = GasStationCoreMetrics::new(&prometheus_registry);
-        let stats_storage = connect_stats_storage(&gas_station_config, &namespace_prefix).await;
+        let stats_storage = connect_stats_storage(
+            &gas_station_config,
+            &namespace_prefix,
+            storage_metrics.num_redis_reconnects.clone(),
+        )
+        .await;
         let stats_tracker = StatsTracker::new(Arc::new(stats_storage));
         let container = GasStationContainer::new(
             signer,
