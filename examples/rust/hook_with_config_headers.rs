@@ -23,10 +23,10 @@
 //!   access-policy: deny-all
 //!   rules:
 //!   - action:
-//!     - url: 'http://127.0.0.1:8080'
+//!       url: 'http://127.0.0.1:8080'
 //!       headers:
-//!       - authorization: ['Bearer this-could-be-your-auth-token']
-//!       - test-response: ['{"decision": "allow"}']
+//!         authorization: ['Bearer this-could-be-your-auth-token']
+//!         test-response: ['{"decision": "allow"}']
 //! ```
 //! You can set the `decision` value to other values ("allow"/"deny"/"noDecision") if you
 //! want to test different responses, or use the header `test-error` with a string value to
