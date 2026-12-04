@@ -121,9 +121,15 @@ impl ServerState {
     }
 }
 
-async fn health() -> &'static str {
+async fn health(Extension(server): Extension<ServerState>) -> (StatusCode, &'static str) {
     info!("Received health request");
-    "OK"
+    match server.gas_station.check_storage_health().await {
+        Ok(()) => (StatusCode::OK, "OK"),
+        Err(err) => {
+            error!("Health check failed, storage is not writable: {:?}", err);
+            (StatusCode::SERVICE_UNAVAILABLE, "Storage is not writable")
+        }
+    }
 }
 
 async fn version() -> &'static str {
