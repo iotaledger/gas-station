@@ -442,13 +442,13 @@ impl IotaClient {
             max_attempts
         );
         // Only an error showing the transaction was never sent or was refused excludes execution.
-        let excludes_execution = matches!(
-            outcome,
-            Ok(Err(GrpcError::Signature(_)
-                | GrpcError::EmptyRequest
-                | GrpcError::Server(_)
-                | GrpcError::Grpc(_)))
-        );
+        let excludes_execution = match &outcome {
+              // The request was never built, so nothing was sent.
+              Ok(Err(GrpcError::Signature(_))) => true,
+              // The node answered and refused. Every other code was retried as transient.
+              Ok(Err(err)) if matches!(err, GrpcError::Grpc(_) | GrpcError::Server(_)) => !is_transient(err),
+              _ => false,
+        };
         let effects = match into_anyhow(outcome) {
             Ok(envelope) => {
                 let executed = envelope.into_inner();
