@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
 #
-# Sync this repo's iota-rust-sdk pin with the rev used by the iota monorepo.
-#
-# All iota-rust-sdk crates must share one rev, and it must match the rev the
-# monorepo pins -- otherwise Cargo builds two incompatible copies of
-# iota_sdk_types and monorepo types (test-cluster) stop unifying with ours.
+# Lock this repo's iota-sdk-* crates to the versions the iota monorepo's Cargo.lock uses.
 #
 #   ./scripts/sync-sdk-rev.sh                  # sync to the monorepo rev pinned here
 #   ./scripts/sync-sdk-rev.sh --check          # exit 1 if out of sync (CI)
-#   ./scripts/sync-sdk-rev.sh --ref v1.29.0    # follow a tag/branch/sha instead
+#   ./scripts/sync-sdk-rev.sh --ref v1.37.0    # follow a tag/branch/sha instead
 #   ./scripts/sync-sdk-rev.sh --with-monorepo  # bump the dev-dep rev to develop + sync
 #
 # Without --ref, the reference point is the monorepo rev this repo already
@@ -26,7 +22,7 @@ while [ $# -gt 0 ]; do
     --check)         CHECK_ONLY=1 ;;
     --with-monorepo) WITH_MONOREPO=1 ;;
     --ref)           MONO_REF="${2:?--ref needs a value}"; shift ;;
-    -h|--help)       sed -n '2,17p' "$0"; exit 0 ;;
+    -h|--help)       sed -n '2,13p' "$0"; exit 0 ;;
     *)               echo "unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
@@ -37,7 +33,9 @@ die() { echo "error: $*" >&2; exit 1; }
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 [ -n "$ROOT" ] || die "not inside a git repository"
 MANIFEST="$ROOT/Cargo.toml"
+LOCKFILE="$ROOT/Cargo.lock"
 [ -f "$MANIFEST" ] || die "no Cargo.toml at $MANIFEST"
+[ -f "$LOCKFILE" ] || die "no Cargo.lock at $LOCKFILE"
 
 if [ -z "$MONO_REF" ]; then
   if [ "$WITH_MONOREPO" -eq 1 ]; then
@@ -56,56 +54,77 @@ if [ -z "$MONO_REF" ]; then
   fi
 fi
 
-RAW="https://raw.githubusercontent.com/iotaledger/iota/${MONO_REF}/Cargo.toml"
-MONO_TOML="$(curl -sfL "$RAW")" || die "cannot fetch $RAW"
+RAW="https://raw.githubusercontent.com/iotaledger/iota/${MONO_REF}/Cargo.lock"
+MONO_LOCK="$(curl -sfL "$RAW")" || die "cannot fetch $RAW"
 
-extract_revs() {
-  grep -E 'iotaledger/iota-rust-sdk' \
-    | grep -oE 'rev *= *"[0-9a-f]{40}"' \
-    | grep -oE '[0-9a-f]{40}' \
-    | sort -u
+CRATES_IO='"registry+https://github.com/rust-lang/crates.io-index"'
+
+# Prints "name version" for each crates.io iota-sdk-* package of a Cargo.lock.
+sdk_versions() {
+  awk -v crates_io="$CRATES_IO" '
+    function flush() { if (name ~ /^iota-sdk-/ && src == crates_io) print name, ver }
+    /^\[\[package\]\]/ { flush(); name = ver = src = ""; next }
+    $1 == "name"    { name = $3; gsub(/"/, "", name) }
+    $1 == "version" { ver = $3; gsub(/"/, "", ver) }
+    $1 == "source"  { src = $3 }
+    END { flush() }
+  ' | sort -u
 }
 
-WANT_ALL="$(printf '%s\n' "$MONO_TOML" | extract_revs || true)"
-WANT_N="$(printf '%s\n' "$WANT_ALL" | grep -c . || true)"
-[ "$WANT_N" -gt 0 ] || die "no iota-rust-sdk rev found in $MONO_REF Cargo.toml"
-[ "$WANT_N" -eq 1 ] || die "$MONO_REF pins $WANT_N different SDK revs: $(echo $WANT_ALL)"
-WANT="$(printf '%s\n' "$WANT_ALL" | head -n1)"
+# Prints each iota-sdk-* package of a Cargo.lock that does not come from crates.io.
+non_crates_io_sdk() {
+  awk -v crates_io="$CRATES_IO" '
+    function flush() { if (name ~ /^iota-sdk-/ && src != crates_io) print name }
+    /^\[\[package\]\]/ { flush(); name = src = ""; next }
+    $1 == "name"   { name = $3; gsub(/"/, "", name) }
+    $1 == "source" { src = $3 }
+    END { flush() }
+  ' | sort -u
+}
 
-OURS_ALL="$(extract_revs < "$MANIFEST" || true)"
-OURS_N="$(printf '%s\n' "$OURS_ALL" | grep -c . || true)"
-[ "$OURS_N" -gt 0 ] || die "no iota-rust-sdk rev found in $MANIFEST"
-if [ "$OURS_N" -gt 1 ]; then
-  echo "warning: this repo pins $OURS_N different SDK revs: $(echo $OURS_ALL)" >&2
-  echo "         all of them will be set to $WANT" >&2
-fi
+NON_CRATES_IO="$(non_crates_io_sdk < "$LOCKFILE")"
+[ -z "$NON_CRATES_IO" ] || die "iota-sdk-* packages not from crates.io in Cargo.lock: $(echo $NON_CRATES_IO)"
 
-URL_LINES=$(grep -cE 'iotaledger/iota-rust-sdk' "$MANIFEST" || true)
-REV_LINES=$(grep -E 'iotaledger/iota-rust-sdk' "$MANIFEST" | grep -cE 'rev *= *"' || true)
-[ "$URL_LINES" -eq "$REV_LINES" ] \
-  || die "$((URL_LINES - REV_LINES)) iota-rust-sdk line(s) have no rev on the same line; fix by hand"
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+WANT="$TMP/want"
+printf '%s\n' "$MONO_LOCK" | sdk_versions > "$WANT"
+[ -s "$WANT" ] || die "no crates.io iota-sdk-* package in the $MONO_REF Cargo.lock"
+
+# Prints "name have want" for each package locked here at another version than the monorepo's, or "missing".
+mismatches() {
+  sdk_versions < "$LOCKFILE" | awk '
+    FNR == NR { want[$1] = $2; next }
+    !($1 in want) { print $1, $2, "missing"; next }
+    $2 != want[$1] { print $1, $2, want[$1] }
+  ' "$WANT" -
+}
+
+versions_of() { awk '{ print $2 }' | sort -u | tr '\n' ' '; }
 
 REF_LABEL="$MONO_REF"
 printf '%s' "$MONO_REF" | grep -qE '^[0-9a-f]{40}$' && REF_LABEL="${MONO_REF:0:12} (pinned here)"
-printf '%-40s : %s\n' "monorepo ${REF_LABEL} pins" "$WANT"
-printf '%-40s : %s\n' "this repo pins" "$(echo $OURS_ALL)"
+printf '%-40s : %s\n' "monorepo ${REF_LABEL} locks" "$(versions_of < "$WANT")"
+printf '%-40s : %s\n' "this repo locks" "$(sdk_versions < "$LOCKFILE" | versions_of)"
 
-if [ "$OURS_N" -eq 1 ] && [ "$OURS_ALL" = "$WANT" ] && [ "$WITH_MONOREPO" -eq 0 ]; then
+if [ -z "$(mismatches)" ] && [ "$WITH_MONOREPO" -eq 0 ]; then
   echo "already in sync."
   exit 0
 fi
 
 if [ "$CHECK_ONLY" -eq 1 ]; then
+  mismatches | awk '{ printf "  %s: %s here, %s in the monorepo\n", $1, $2, $3 }' >&2
   die "out of sync with $MONO_REF -- run ./scripts/sync-sdk-rev.sh"
 fi
 
-TMP="$(mktemp)"; trap 'rm -f "$TMP"' EXIT
-awk -v want="$WANT" '
-  /iotaledger\/iota-rust-sdk/ { gsub(/rev *= *"[0-9a-f]+"/, "rev = \"" want "\"") }
+# Point each iota-sdk-* requirement in the manifest at the monorepo's version.
+awk '
+  FNR == NR { want[$1] = $2; next }
+  /^iota-sdk-[a-z0-9-]+ *=/ && ($1 in want) && match($0, /"[0-9]+\.[0-9]+\.[0-9]+[^"]*"/) {
+    $0 = substr($0, 1, RSTART) want[$1] substr($0, RSTART + RLENGTH - 1)
+  }
   { print }
-' "$MANIFEST" > "$TMP"
-cp "$TMP" "$MANIFEST"
-echo "updated iota-rust-sdk rev -> $WANT"
+' "$WANT" "$MANIFEST" > "$TMP/manifest"
+cp "$TMP/manifest" "$MANIFEST"
 
 if [ "$WITH_MONOREPO" -eq 1 ]; then
   if printf '%s' "$MONO_REF" | grep -qE '^[0-9a-f]{40}$'; then
@@ -125,32 +144,27 @@ if [ "$WITH_MONOREPO" -eq 1 ]; then
   awk -v want="$MONO_SHA" '
     /iotaledger\/iota(\.git)?"/ { gsub(/rev *= *"[0-9a-f]+"/, "rev = \"" want "\"") }
     { print }
-  ' "$MANIFEST" > "$TMP"
-  cp "$TMP" "$MANIFEST"
+  ' "$MANIFEST" > "$TMP/manifest"
+  cp "$TMP/manifest" "$MANIFEST"
   echo "updated monorepo rev      -> $MONO_SHA  (ref: $MONO_REF)"
-
-  # Keep the fastcrypto [patch] pinned to the same version as the monorepo's
-  # own [patch."https://github.com/MystenLabs/fastcrypto"] table.
-  MONO_FC_VER="$(printf '%s\n' "$MONO_TOML" \
-    | awk '/^\[patch\."https:\/\/github\.com\/MystenLabs\/fastcrypto"\]/{s=1; next} s && /^\[/{s=0} s && /^fastcrypto[ =]/{print; exit}' \
-    | grep -oE '"=?[0-9][^"]*"' | head -n1 | tr -d '"')"
-  if [ -n "$MONO_FC_VER" ] && grep -q '^\[patch\."https://github\.com/MystenLabs/fastcrypto"\]' "$MANIFEST"; then
-    awk -v want="$MONO_FC_VER" '
-      /^\[patch\."https:\/\/github\.com\/MystenLabs\/fastcrypto"\]/{s=1; print; next}
-      s && /^\[/{s=0}
-      s && /^fastcrypto *=/{ sub(/"[^"]*"/, "\"" want "\"") }
-      { print }
-    ' "$MANIFEST" > "$TMP"
-    cp "$TMP" "$MANIFEST"
-    echo "updated fastcrypto patch  -> $MONO_FC_VER"
-  else
-    echo "warning: could not sync the fastcrypto patch version (patch table missing on one side)" >&2
-  fi
 fi
 
 echo
 echo "running: cargo update --workspace"
 (cd "$ROOT" && cargo update --workspace)
+
+# Repeat because a package cannot drop below what another locked iota-sdk-* package needs.
+while [ -n "$(mismatches)" ]; do
+  BEFORE="$(mismatches)"
+  while read -r name have want; do
+    (cd "$ROOT" && cargo update -p "$name@$have" --precise "$want" 2>/dev/null) || true
+  done <<< "$BEFORE"
+  if [ "$(mismatches)" = "$BEFORE" ]; then
+    printf '%s\n' "$BEFORE" >&2
+    die "cannot lock these versions; run cargo update -p <name> --precise <version> to see why"
+  fi
+done
+echo "locked iota-sdk-* -> $(versions_of < "$WANT")"
 
 echo
 echo "next: cargo check --all-targets"
