@@ -6,6 +6,7 @@ pub mod migration;
 mod script_manager;
 
 use crate::metrics::StorageMetrics;
+use crate::redis_connection::ReconnectingConnection;
 use crate::storage::redis::script_manager::ScriptManager;
 use crate::storage::{SetGetStorage, Storage, MAINTENANCE_MODE_ERROR_MESSAGE, MAX_GAS_PER_QUERY};
 use crate::types::{GasCoin, ReservationID};
@@ -21,7 +22,7 @@ use std::time::Duration;
 use tracing::{debug, info};
 
 pub struct RedisStorage {
-    conn_manager: ConnectionManager,
+    conn_manager: ReconnectingConnection,
     sponsor_str: String,
     namespace: String,
     metrics: Arc<StorageMetrics>,
@@ -36,7 +37,7 @@ impl RedisStorage {
     ) -> Self {
         let namespace = generate_namespace(namespace_prefix);
         let client = redis::Client::open(redis_url).unwrap();
-        let mut conn_manager = ConnectionManager::new(client).await.unwrap();
+        let mut conn_manager = ConnectionManager::new(client.clone()).await.unwrap();
 
         // Check and perform migration from old namespace if needed
         let sponsor_str = sponsor_address.to_string();
@@ -48,7 +49,11 @@ impl RedisStorage {
         }
 
         Self {
-            conn_manager,
+            conn_manager: ReconnectingConnection::new(
+                client,
+                conn_manager,
+                metrics.num_redis_reconnects.clone(),
+            ),
             sponsor_str,
             namespace,
             metrics,
@@ -369,10 +374,13 @@ impl Storage for RedisStorage {
     }
 
     async fn check_health(&self) -> anyhow::Result<()> {
-        let mut conn = self.conn_manager.clone();
-        redis::cmd("PING")
-            .query_async::<_, String>(&mut conn)
-            .await?;
+        // A write, since a read-only replica still answers PING.
+        let mut cmd = redis::cmd("SET");
+        cmd.arg(format!("{}:health_check", self.namespace))
+            .arg(Utc::now().timestamp_millis())
+            .arg("PX")
+            .arg(60_000);
+        self.conn_manager.query_or_give_up(&cmd).await?;
         Ok(())
     }
 
@@ -434,6 +442,7 @@ mod tests {
 
     use crate::{
         metrics::StorageMetrics,
+        redis_connection::tests::{pause_writes, start_freezable_proxy, wait_for_reconnect},
         storage::{redis::RedisStorage, SetGetStorage, Storage},
         types::{random_object_ref, GasCoin},
     };
@@ -654,6 +663,56 @@ mod tests {
             lock_acquired_final,
             "Should be able to acquire lock after release"
         );
+    }
+
+    #[tokio::test]
+    async fn test_slow_reply_returns_coins_to_the_pool_once() {
+        let mut storage = setup_storage().await;
+        storage
+            .conn_manager
+            .set_response_timeout(std::time::Duration::from_millis(100));
+        pause_writes(500).await;
+
+        storage
+            .add_new_coins(
+                vec![GasCoin {
+                    balance: 100,
+                    object_ref: random_object_ref(),
+                }],
+                false,
+            )
+            .await
+            .unwrap();
+
+        wait_for_reconnect(&storage.metrics.num_redis_reconnects).await;
+        assert_eq!(storage.get_available_coin_count().await.unwrap(), 1);
+        assert_eq!(storage.get_available_coin_total_balance().await, 100);
+    }
+
+    #[tokio::test]
+    async fn test_health_check_gives_up_on_a_silent_connection() {
+        let (url, freeze) = start_freezable_proxy().await;
+        let mut storage = RedisStorage::new(
+            &url,
+            Address::ZERO,
+            "test_silent",
+            StorageMetrics::new_for_testing(),
+        )
+        .await;
+        storage
+            .conn_manager
+            .set_response_timeout(std::time::Duration::from_millis(200));
+        storage.check_health().await.unwrap();
+
+        freeze.send(()).unwrap();
+        let silent =
+            tokio::time::timeout(std::time::Duration::from_secs(2), storage.check_health())
+                .await
+                .expect("the health check kept waiting on the silent connection");
+
+        assert!(silent.is_err());
+        wait_for_reconnect(&storage.metrics.num_redis_reconnects).await;
+        storage.check_health().await.unwrap();
     }
 
     async fn setup_storage() -> RedisStorage {

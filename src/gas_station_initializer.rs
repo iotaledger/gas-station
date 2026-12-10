@@ -397,7 +397,7 @@ impl GasStationInitializer {
         let result =
             Self::run_once_locked(iota_client, storage, mode, target_init_coin_balance, signer)
                 .await;
-        storage.release_init_lock().await.unwrap();
+        storage.release_init_lock().await?;
         result
     }
 
