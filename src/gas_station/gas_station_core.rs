@@ -586,6 +586,10 @@ impl GasStation {
         .unwrap();
     }
 
+    pub async fn check_storage_health(&self) -> anyhow::Result<()> {
+        self.gas_station_store.check_health().await
+    }
+
     /// Performs an end-to-end flow of reserving gas, signing a transaction, and releasing the gas coins.
     pub async fn debug_check_health(&self) -> anyhow::Result<()> {
         let gas_budget = NANOS_PER_IOTA / 10;

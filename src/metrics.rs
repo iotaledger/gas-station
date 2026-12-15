@@ -337,6 +337,7 @@ pub struct StorageMetrics {
     pub num_successful_add_new_coins_requests: IntCounter,
     pub num_expire_coins_requests: IntCounter,
     pub num_successful_expire_coins_requests: IntCounter,
+    pub num_redis_reconnects: IntCounter,
 }
 
 impl StorageMetrics {
@@ -401,6 +402,12 @@ impl StorageMetrics {
             num_successful_expire_coins_requests: register_int_counter_with_registry!(
                 "num_successful_expire_coins_requests",
                 "Total number of expire_coins requests that were successful",
+                registry,
+            )
+            .unwrap(),
+            num_redis_reconnects: register_int_counter_with_registry!(
+                "num_redis_reconnects",
+                "Total number of Redis reconnects after a timeout or a reply from a replica",
                 registry,
             )
             .unwrap(),

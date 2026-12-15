@@ -11,7 +11,7 @@ use crate::gas_station::gas_station_core::{GasStationContainer, NANOS_PER_IOTA};
 use crate::gas_station::rescan_trigger::RescanGasObjectsTrigger;
 use crate::gas_station_initializer::GasStationInitializer;
 use crate::iota_client::IotaClient;
-use crate::metrics::{GasStationCoreMetrics, GasStationRpcMetrics};
+use crate::metrics::{GasStationCoreMetrics, GasStationRpcMetrics, StorageMetrics};
 use crate::rpc::GasStationServer;
 use crate::storage::connect_storage_for_testing;
 use crate::tracker::stats_tracker_storage::redis::connect_stats_storage;
@@ -288,6 +288,9 @@ pub async fn new_stats_tracker_for_testing(sponsor_address: Address) -> StatsTra
         connect_stats_storage(
             &GasStationStorageConfig::default(),
             sponsor_address.to_string().as_str(),
+            StorageMetrics::new_for_testing()
+                .num_redis_reconnects
+                .clone(),
         )
         .await,
     ))

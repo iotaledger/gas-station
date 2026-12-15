@@ -7,12 +7,14 @@ use sha2::{Digest, Sha256};
 
 use anyhow::Result;
 use itertools::Itertools;
+use prometheus::IntCounter;
 use redis::aio::ConnectionManager;
 use script_manager::ScriptManager;
 use serde_json::Value;
 use serde_json_canonicalizer::to_string;
 
 use crate::config::GasStationStorageConfig;
+use crate::redis_connection::ReconnectingConnection;
 
 use super::{Aggregate, AggregateType, StatsTrackerStorage};
 
@@ -20,25 +22,34 @@ mod script_manager;
 
 #[derive(Clone)]
 pub struct RedisStatsTrackerStorage {
-    conn_manager: ConnectionManager,
+    conn_manager: ReconnectingConnection,
     // Namespace for the keys in the redis database. This is used to avoid keys collision between different networks.
     pub namespace: String,
 }
 
 impl RedisStatsTrackerStorage {
-    pub async fn new(redis_url: impl AsRef<str>, namespace_prefix: &str) -> Self {
+    pub async fn new(
+        redis_url: impl AsRef<str>,
+        namespace_prefix: &str,
+        reconnects: IntCounter,
+    ) -> Self {
         let namespace = get_tracker_namespace(namespace_prefix);
         let client = redis::Client::open(redis_url.as_ref()).unwrap();
-        let conn_manager = ConnectionManager::new(client).await.unwrap();
+        let conn_manager = ConnectionManager::new(client.clone()).await.unwrap();
         Self {
-            conn_manager,
+            conn_manager: ReconnectingConnection::new(client, conn_manager, reconnects),
             namespace,
         }
     }
 
     #[cfg(test)]
     pub async fn new_localhost() -> RedisStatsTrackerStorage {
-        Self::new("redis://127.0.0.1:6379", "test").await
+        Self::new(
+            "redis://127.0.0.1:6379",
+            "test",
+            IntCounter::new("test_reconnects", "test").unwrap(),
+        )
+        .await
     }
 }
 
@@ -102,10 +113,11 @@ fn generate_hash_from_key(key: &[(String, Value)]) -> String {
 pub async fn connect_stats_storage(
     config: &GasStationStorageConfig,
     namespace_prefix: &str,
+    reconnects: IntCounter,
 ) -> RedisStatsTrackerStorage {
     let storage = match config {
         GasStationStorageConfig::Redis { redis_url } => {
-            RedisStatsTrackerStorage::new(redis_url, namespace_prefix).await
+            RedisStatsTrackerStorage::new(redis_url, namespace_prefix, reconnects).await
         }
     };
 

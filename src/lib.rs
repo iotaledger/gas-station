@@ -14,6 +14,7 @@ pub mod gas_station_initializer;
 pub mod iota_client;
 pub mod logging;
 pub mod metrics;
+mod redis_connection;
 pub mod rpc;
 pub mod storage;
 pub mod tracker;
