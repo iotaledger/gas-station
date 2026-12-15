@@ -373,8 +373,8 @@ impl Storage for RedisStorage {
         Ok(result)
     }
 
+    /// Writes a key with a 60 s TTL instead of sending `PING`, so a read-only replica fails the check.
     async fn check_health(&self) -> anyhow::Result<()> {
-        // A write, since a read-only replica still answers PING.
         let mut cmd = redis::cmd("SET");
         cmd.arg(format!("{}:health_check", self.namespace))
             .arg(Utc::now().timestamp_millis())

@@ -126,7 +126,7 @@ async fn health(Extension(server): Extension<ServerState>) -> (StatusCode, &'sta
     match server.gas_station.check_storage_health().await {
         Ok(()) => (StatusCode::OK, "OK"),
         Err(err) => {
-            error!("Health check failed, storage is not writable: {:?}", err);
+            error!("Health check failed, storage is not writable: {err:?}");
             (StatusCode::SERVICE_UNAVAILABLE, "Storage is not writable")
         }
     }
